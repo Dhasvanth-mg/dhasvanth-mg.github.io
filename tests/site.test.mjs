@@ -93,7 +93,8 @@ for (const [label, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile',
     const r = await page.goto(`${ORIGIN}/projects/${p.slug}/`);
     ok(r.status() === 200, `${p.slug} page 200`);
     ok((await page.locator('h1').innerText()).trim() === p.title, `${p.slug} h1`);
-    ok((await page.locator(`a[href="${p.links.source}"]`).count()) >= 1, `${p.slug} links to source`);
+    if (p.links.private) ok((await page.locator('a[href*="github.com/Dhasvanth-mg/"]:not([href$="Dhasvanth-mg"])').count()) === 0, `${p.slug} (private) shows no repo link`);
+    else ok((await page.locator(`a[href="${p.links.source}"]`).count()) >= 1, `${p.slug} links to source`);
     if (p.demo.route) ok((await page.locator(`a[href="${p.demo.route}"]`).count()) >= 1, `${p.slug} links to its demo`);
     const bad = await page.$$eval('img', (imgs) => imgs.filter((i) => !i.alt && i.closest('.stage__frame:first-child')).length);
     ok(bad === 0, `${p.slug} first preview image has alt text`);

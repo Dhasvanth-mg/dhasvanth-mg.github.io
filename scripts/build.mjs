@@ -43,7 +43,7 @@ for (const p of rawProjects) {
   for (const k of ['title', 'tagline', 'summary', 'tier', 'collab', 'role', 'roleDetail', 'status', 'theme', 'links', 'demo', 'what', 'contribution', 'period', 'categories', 'languages'])
     if (p[k] == null) fail(`${w} missing ${k}`);
   if (!KINDS[p.demo?.kind]) fail(`${w} unknown demo.kind ${p.demo?.kind}`);
-  if (!p.links?.source?.startsWith('https://github.com/')) fail(`${w} links.source must be a GitHub URL`);
+  if (p.links?.private) { if (p.links.source) fail(`${w} private projects must not have links.source`); } else if (!p.links?.source?.startsWith('https://github.com/')) fail(`${w} links.source must be a GitHub URL`);
   const t = p.theme ?? {};
   if (contrast(t.fg, t.bg) < 4.5) fail(`${w} theme fg/bg contrast ${contrast(t.fg, t.bg).toFixed(2)} < 4.5`);
   if (contrast(t.accent, t.bg) < 4.5) fail(`${w} theme accent/bg contrast ${contrast(t.accent, t.bg).toFixed(2)} < 4.5`);
@@ -81,7 +81,7 @@ function stage(p, { sizes, priority = false, vt = false, cls = '' } = {}) {
   return `<div class="stage${n === 1 ? ' stage--single' : ''} ${cls}" ${n > 1 ? `data-n="${n}" ` : ''}style="${style}"><div class="stage__frames">${frames}</div></div>`;
 }
 const tag = (t, strong = false) => `<li class="tag${strong ? ' tag--strong' : ''}">${esc(t)}</li>`;
-const kindTag = (p) => tag(KINDS[p.demo.kind].label, ['hosted', 'simulation'].includes(p.demo.kind));
+const kindTag = (p) => tag(p.links.private ? 'Private repo' : KINDS[p.demo.kind].label, ['hosted', 'simulation'].includes(p.demo.kind));
 function primaryAction(p) {
   if (p.demo.route) return { href: u(p.demo.route), text: p.demo.cta };
   if (p.links.live) return { href: p.links.live, text: p.demo.kind === 'external' ? p.demo.cta : 'Open the live site', external: true };
@@ -146,7 +146,7 @@ const add = (p, html) => pages.push({ path: p, html });
 function hostingTable() {
   const rows = projects.map((p) => {
     const a = p.demo.route ? `<a href="${u(p.demo.route)}">${esc(p.demo.route)}</a>` : p.links.live ? `<a href="${esc(p.links.live)}" target="_blank" rel="noopener noreferrer">${esc(p.links.live.replace('https://', ''))} ↗</a>` : '<span>none</span>';
-    return `<tr><td><a href="${u('/projects/' + p.slug + '/')}">${esc(p.title)}</a></td><td>${esc(KINDS[p.demo.kind].blurb)}</td><td>${a}</td></tr>`;
+    return `<tr><td><a href="${u('/projects/' + p.slug + '/')}">${esc(p.title)}</a></td><td>${esc(p.links.private ? "Write-up only; the repository is private" : KINDS[p.demo.kind].blurb)}</td><td>${a}</td></tr>`;
   }).join('');
   return `<div class="table-wrap"><table><caption class="sr-only">How each project is presented</caption><thead><tr><th scope="col">Project</th><th scope="col">How it is presented</th><th scope="col">Where</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -242,7 +242,7 @@ for (const [idx, p] of projects.entries()) {
   const linksList = [
     p.demo.route && `<li><a href="${u(p.demo.route)}">${esc(p.demo.label)} (${esc(KINDS[p.demo.kind].label.toLowerCase())})</a></li>`,
     p.links.live && `<li><a href="${esc(p.links.live)}" target="_blank" rel="noopener noreferrer">Live site ↗</a></li>`,
-    `<li><a href="${esc(p.links.source)}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></li>`,
+    p.links.private ? `<li>Source: private repository</li>` : `<li><a href="${esc(p.links.source)}" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></li>`,
     p.links.release && `<li><a href="${esc(p.links.release)}" target="_blank" rel="noopener noreferrer">GitHub release ↗</a></li>`,
     ...(p.links.docs ?? []).map((d) => `<li><a href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">${esc(d.label)} ↗</a></li>`),
   ].filter(Boolean).join('');
@@ -263,7 +263,7 @@ for (const [idx, p] of projects.entries()) {
   <h1>${esc(p.title)}</h1>
   <p class="tagline">${esc(p.tagline)}</p>
   <ul class="tags">${kindTag(p)}${tag(collabLabel[p.collab])}${p.categories.map((c) => tag(c)).join('')}</ul>
-  <div class="actions">${pa ? link({ ...pa, solid: true }, esc(pa.text)) : ''}${p.links.live && p.demo.route ? link({ href: p.links.live, external: true }, 'Live site') : ''}${link({ href: p.links.source, external: true }, 'Source')}</div>
+  <div class="actions">${pa ? link({ ...pa, solid: true }, esc(pa.text)) : ''}${p.links.live && p.demo.route ? link({ href: p.links.live, external: true }, 'Live site') : ''}${p.links.private ? '' : link({ href: p.links.source, external: true }, 'Source')}</div>
   ${p.visuals.length ? `<div class="hero-visual">${stage(p, { sizes: '(max-width: 1240px) 92vw, 1200px', vt: true, priority: true })}</div>` : ''}
 </div>
 </div>
@@ -297,7 +297,7 @@ for (const [idx, p] of projects.entries()) {
   ${pager}
 </div>
 <dialog id="lightbox" class="lightbox" aria-label="Screenshot viewer"><div class="lightbox__inner"><img alt=""><p></p><div class="row-btns"><button type="button" class="btn" data-prev>← Previous</button><button type="button" class="btn" data-next>Next →</button><button type="button" class="btn" data-close>Close</button></div></div></dialog>`;
-  const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: p.title, description: p.summary, codeRepository: p.links.source, programmingLanguage: p.languages, author: { '@type': 'Person', name: site.name } })}</script>`;
+  const jsonld = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'SoftwareSourceCode', name: p.title, description: p.summary, ...(p.links.private ? {} : { codeRepository: p.links.source }), programmingLanguage: p.languages, author: { '@type': 'Person', name: site.name } })}</script>`;
   const og = p.visuals.length ? `/img/${images[p.visuals[0].id].variants.at(-1).file}` : '/og.png';
   add(`/projects/${p.slug}/`, layout({ title: p.title, description: p.summary, body, path: `/projects/${p.slug}/`, nav: isFeat ? 'home' : 'archive', themeStyle, jsonld, ogImage: og }));
 }
@@ -351,7 +351,7 @@ for (const dir of demoDirs) {
 <span class="title">${esc(p.title)}</span>
 <span class="kind">${esc(KINDS[p.demo.kind].label)}</span>
 <button type="button" class="plain" data-toggle-note aria-expanded="true" aria-controls="demo-note">About this demo</button>
-<a class="plain" href="${esc(p.links.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>
+${p.links.private ? '' : `<a class="plain" href="${esc(p.links.source)}" target="_blank" rel="noopener noreferrer">Source ↗</a>`}
 <a class="plain" href="${u('/')}">Home</a>
 <span class="esc-hint mono" style="font:0.72rem ui-monospace,Consolas,monospace">Esc to leave</span>
 <p class="demo-note open" id="demo-note"><strong>${esc(KINDS[p.demo.kind].label)}.</strong> ${esc(p.demo.note.replace(/^(Simulation|Hosted as built)\.\s*/, ''))}</p>
