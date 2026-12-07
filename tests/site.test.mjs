@@ -21,12 +21,15 @@ let pass = 0; const failures = [];
 const ok = (cond, msg) => { if (cond) { pass++; } else { failures.push(msg); console.log('  FAIL', msg); } };
 const section = (s) => console.log('\n' + s);
 
+async function getStatus(ctx, url) { for (let i = 0; i < 4; i++) { try { return (await ctx.request.get(url)).status(); } catch (e) { if (i === 3) throw e; await new Promise((r) => setTimeout(r, 700 * (i + 1))); } } }
 const browser = await chromium.launch({ channel: 'chrome', args: ['--autoplay-policy=no-user-gesture-required', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 
 async function open(viewport, opts = {}) {
   const ctx = await browser.newContext({ viewport, isMobile: viewport.width < 600, hasTouch: viewport.width < 600, reducedMotion: opts.reducedMotion ? 'reduce' : 'no-preference' });
   const page = await ctx.newPage();
   const errs = [];
+  const rawGoto = page.goto.bind(page);
+  page.goto = async (url, o) => { for (let i = 0; ; i++) { try { return await rawGoto(url, o); } catch (e) { if (i >= 3 || !/ERR_CONNECTION|ERR_TIMED_OUT|ERR_NETWORK|ECONNRESET/.test(String(e))) throw e; await new Promise((r) => setTimeout(r, 800 * (i + 1))); } } };
   page.on('pageerror', (e) => errs.push('pageerror: ' + e.message));
   page.on('console', (m) => { if (m.type() === 'error' && !/favicon|ERR_FAILED|net::ERR/.test(m.text())) errs.push('console: ' + m.text()); });
   page.on('response', (r) => { if (r.status() >= 400 && !r.url().endsWith('favicon.ico')) errs.push(`HTTP ${r.status()} ${r.url()}`); });
@@ -50,10 +53,10 @@ for (const [label, vp] of [['desktop', { width: 1440, height: 900 }], ['mobile',
   await shot(page, `${label}-home`);
 
   // Every internal link on the home page resolves.
-  const hrefs = await page.$$eval('a[href]', (as) => [...new Set(as.map((a) => a.href))]);
+  const hrefs = await page.$$eval('a[href]', (as) => [...new Set(as.map((a) => a.href.split('#')[0]))]);
   for (const h of hrefs.filter((h) => h.startsWith(ORIGIN))) {
-    const r = await ctx.request.get(h);
-    ok(r.status() === 200, `home link ${h} -> ${r.status()}`);
+    const st = await getStatus(ctx, h);
+    ok(st === 200, `home link ${h} -> ${st}`);
   }
 
   // Archive filters
@@ -262,8 +265,8 @@ section('== Keyboard, reduced motion, 404');
   ok(ring !== 'none', 'focused cards show an outline');
   const anim = await page.evaluate(() => getComputedStyle(document.querySelector('.stage[data-n] .stage__frame:nth-child(2)')).animationName);
   ok(anim !== 'none', 'previews animate by default');
-  const r = await ctx.request.get(ORIGIN + '/definitely-missing/');
-  ok(r.status() === 404, 'missing pages return 404');
+  const st404 = await getStatus(ctx, ORIGIN + '/definitely-missing/');
+  ok(st404 === 404, 'missing pages return 404');
   await ctx.close();
 }
 {
