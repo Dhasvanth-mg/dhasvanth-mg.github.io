@@ -1,0 +1,11 @@
+{
+  "name": "Dhasvanth Muthukumar Gokila",
+  "short": "DV",
+  "intro": "I build software across the stack — a kinetic-lyrics music player, a native Windows 11 dock, an AI career tracker, a handful of games — and you can try most of it right here.",
+  "url": "https://dhasvanth-mg.github.io",
+  "github": "https://github.com/Dhasvanth-mg",
+  "githubHandle": "Dhasvanth-mg",
+  "description": "Portfolio of Dhasvanth Muthukumar Gokila (DV): playable demos, source links and technical write-ups for Lyricscape, Windows Dock, CareerHub AI and more.",
+  "audited": "December 6, 2026",
+  "auditNote": "Every project on this site was checked against its public GitHub repository: README, code, commit history, branches and releases. Facts such as commit counts and dates come from git, not memory."
+}

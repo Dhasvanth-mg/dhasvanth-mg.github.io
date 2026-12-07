@@ -1,0 +1,27 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "Portfolio of Dhasvanth Muthukumar Gokila",
+  "scripts": {
+    "images": "node scripts/optimize-images.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs dist 4173",
+    "dev": "npm run build && npm run serve",
+    "test": "node tests/site.test.mjs",
+    "deploy": "node scripts/deploy-gh-pages.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "playwright-core": "^1.65.2",
+    "sharp": "^0.35.6"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

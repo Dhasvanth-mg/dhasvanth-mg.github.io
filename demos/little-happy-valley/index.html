@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Happy Valley — walking proof</title>
+<!--SHELL_HEAD-->
+</head>
+<body class="demo-body">
+<!--SHELL_BAR-->
+<main class="demo-main demo-frame-wrap">
+  <iframe id="game" src="./app/" title="Little Happy Valley walking proof (unmodified build)" allow="fullscreen" loading="eager"></iframe>
+  <p class="demo-hint">Click the scene, then use WASD or arrow keys to walk, Shift to sprint, scroll to zoom.</p>
+</main>
+<script>
+  const f = document.getElementById('game');
+  f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch {} });
+</script>
+</body>
+</html>

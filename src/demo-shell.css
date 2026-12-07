@@ -1,0 +1,23 @@
+/* Shared frame for every hosted demo: a slim bar that always offers a way back to the portfolio. */
+.demo-body, .demo-body *, .demo-body *::before, .demo-body *::after { box-sizing: border-box; }
+.demo-body { margin: 0; height: 100vh; height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); background: #0d0c0a; color: #f2eee4; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+.demo-bar { display: flex; align-items: center; gap: 0.6rem 1rem; padding: 0.4rem 0.9rem; background: #f2eee4; color: #14120e; border-bottom: 2px solid #14120e; flex-wrap: wrap; z-index: 50; }
+.demo-bar a, .demo-bar button { color: inherit; font: inherit; }
+.demo-bar .back { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 700; text-decoration: none; padding: 0.45rem 0.9rem; min-height: 44px; border: 2px solid #14120e; border-radius: 999px; background: #14120e; color: #f2eee4; }
+.demo-bar .back:hover { background: #f2eee4; color: #14120e; }
+.demo-bar .title { font-weight: 700; margin-right: auto; }
+.demo-bar .kind { font: 0.72rem/1 ui-monospace, "Cascadia Mono", Consolas, monospace; text-transform: uppercase; letter-spacing: 0.06em; border: 1px solid #14120e; border-radius: 999px; padding: 0.3rem 0.6rem; }
+.demo-bar .plain { text-decoration: underline; padding: 0.5rem 0.2rem; min-height: 44px; display: inline-flex; align-items: center; background: none; border: 0; cursor: pointer; }
+.demo-bar kbd { font: 0.75rem ui-monospace, Consolas, monospace; border: 1px solid #14120e; border-radius: 4px; padding: 0 0.3rem; }
+.demo-bar :focus-visible { outline: 3px solid #14120e; outline-offset: 2px; }
+.demo-note { display: none; flex-basis: 100%; margin: 0; padding: 0.3rem 0 0.5rem; font-size: 0.92rem; max-width: 90ch; }
+.demo-note.open { display: block; }
+.demo-main { min-height: 0; position: relative; overflow: auto; }
+.demo-frame-wrap { overflow: hidden; }
+.demo-frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #0d0c0a; }
+.demo-hint { position: absolute; left: 50%; bottom: 0.8rem; transform: translateX(-50%); margin: 0; padding: 0.35rem 0.8rem; background: rgba(13, 12, 10, 0.78); color: #f2eee4; border-radius: 999px; font-size: 0.85rem; pointer-events: none; text-align: center; max-width: 92vw; animation: hint-out 0.6s ease 7s forwards; }
+@keyframes hint-out { to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .demo-hint { animation-duration: 0.01ms; animation-delay: 9s; } }
+@media (max-width: 560px) { .demo-bar .esc-hint { display: none; } }
+
+@media (max-width: 560px) { .demo-bar { gap: 0.2rem 0.7rem; padding: 0.35rem 0.7rem; } .demo-bar .plain { padding: 0.5rem 0; } .demo-bar .title { font-size: 0.95rem; } }

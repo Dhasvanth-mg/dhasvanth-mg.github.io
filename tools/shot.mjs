@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+const [,, url, out, w='1440', h='900', full='0', mobile='0'] = process.argv;
+const b = await chromium.launch({ channel: 'chrome' });
+const ctx = await b.newContext({ viewport: { width: +w, height: +h }, deviceScaleFactor: 1, isMobile: mobile==='1', hasTouch: mobile==='1' });
+const p = await ctx.newPage();
+p.on('pageerror', e => console.log('pageerror:', e.message));
+p.on('console', m => { if (m.type()==='error') console.log('console.error:', m.text()); });
+await p.goto(url, { waitUntil: 'networkidle', timeout: 45000 }).catch(e=>console.log('goto',e.message));
+await p.evaluate(async () => { const el = document.scrollingElement; for (let y=0; y<el.scrollHeight; y+=500) { window.scrollTo(0,y); await new Promise(r=>setTimeout(r,80)); } window.scrollTo(0,0); });
+await p.waitForTimeout(900);
+await p.screenshot({ path: out, fullPage: full==='1' });
+console.log(await p.title(), '| overflowX:', await p.evaluate(()=>document.documentElement.scrollWidth > innerWidth));
+await b.close();

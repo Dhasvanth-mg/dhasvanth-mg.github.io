@@ -1,0 +1,488 @@
+{
+ "lyricscape-studio": {
+  "width": 793,
+  "height": 496,
+  "variants": [
+   {
+    "file": "lyricscape-studio-480.webp",
+    "width": 480,
+    "height": 300,
+    "bytes": 10452
+   },
+   {
+    "file": "lyricscape-studio-793.webp",
+    "width": 793,
+    "height": 496,
+    "bytes": 21552
+   }
+  ]
+ },
+ "lyricscape-coverpop": {
+  "width": 793,
+  "height": 446,
+  "variants": [
+   {
+    "file": "lyricscape-coverpop-480.webp",
+    "width": 480,
+    "height": 270,
+    "bytes": 16276
+   },
+   {
+    "file": "lyricscape-coverpop-793.webp",
+    "width": 793,
+    "height": 446,
+    "bytes": 30038
+   }
+  ]
+ },
+ "lyricscape-gallery": {
+  "width": 849,
+  "height": 1000,
+  "variants": [
+   {
+    "file": "lyricscape-gallery-480.webp",
+    "width": 480,
+    "height": 565,
+    "bytes": 27478
+   },
+   {
+    "file": "lyricscape-gallery-849.webp",
+    "width": 849,
+    "height": 1000,
+    "bytes": 69960
+   }
+  ]
+ },
+ "lyricscape-looks": {
+  "width": 1600,
+  "height": 910,
+  "variants": [
+   {
+    "file": "lyricscape-looks-480.webp",
+    "width": 480,
+    "height": 273,
+    "bytes": 23208
+   },
+   {
+    "file": "lyricscape-looks-960.webp",
+    "width": 960,
+    "height": 546,
+    "bytes": 68364
+   },
+   {
+    "file": "lyricscape-looks-1600.webp",
+    "width": 1600,
+    "height": 910,
+    "bytes": 154158
+   }
+  ]
+ },
+ "lyricscape-turbo": {
+  "width": 1920,
+  "height": 720,
+  "variants": [
+   {
+    "file": "lyricscape-turbo-480.webp",
+    "width": 480,
+    "height": 180,
+    "bytes": 13930
+   },
+   {
+    "file": "lyricscape-turbo-960.webp",
+    "width": 960,
+    "height": 360,
+    "bytes": 44790
+   },
+   {
+    "file": "lyricscape-turbo-1600.webp",
+    "width": 1600,
+    "height": 600,
+    "bytes": 112144
+   }
+  ]
+ },
+ "lyricscape-identity": {
+  "width": 793,
+  "height": 496,
+  "variants": [
+   {
+    "file": "lyricscape-identity-480.webp",
+    "width": 480,
+    "height": 300,
+    "bytes": 10362
+   },
+   {
+    "file": "lyricscape-identity-793.webp",
+    "width": 793,
+    "height": 496,
+    "bytes": 21364
+   }
+  ]
+ },
+ "dock-canvas": {
+  "width": 1120,
+  "height": 665,
+  "variants": [
+   {
+    "file": "dock-canvas-480.webp",
+    "width": 480,
+    "height": 285,
+    "bytes": 6818
+   },
+   {
+    "file": "dock-canvas-960.webp",
+    "width": 960,
+    "height": 570,
+    "bytes": 19458
+   },
+   {
+    "file": "dock-canvas-1120.webp",
+    "width": 1120,
+    "height": 665,
+    "bytes": 25144
+   }
+  ]
+ },
+ "dock-canvas-agents": {
+  "width": 1120,
+  "height": 665,
+  "variants": [
+   {
+    "file": "dock-canvas-agents-480.webp",
+    "width": 480,
+    "height": 285,
+    "bytes": 7484
+   },
+   {
+    "file": "dock-canvas-agents-960.webp",
+    "width": 960,
+    "height": 570,
+    "bytes": 21150
+   },
+   {
+    "file": "dock-canvas-agents-1120.webp",
+    "width": 1120,
+    "height": 665,
+    "bytes": 27016
+   }
+  ]
+ },
+ "dock-skills": {
+  "width": 920,
+  "height": 650,
+  "variants": [
+   {
+    "file": "dock-skills-480.webp",
+    "width": 480,
+    "height": 339,
+    "bytes": 7508
+   },
+   {
+    "file": "dock-skills-920.webp",
+    "width": 920,
+    "height": 650,
+    "bytes": 20246
+   }
+  ]
+ },
+ "dock-chess": {
+  "width": 1120,
+  "height": 780,
+  "variants": [
+   {
+    "file": "dock-chess-480.webp",
+    "width": 480,
+    "height": 334,
+    "bytes": 9774
+   },
+   {
+    "file": "dock-chess-960.webp",
+    "width": 960,
+    "height": 669,
+    "bytes": 23550
+   },
+   {
+    "file": "dock-chess-1120.webp",
+    "width": 1120,
+    "height": 780,
+    "bytes": 28070
+   }
+  ]
+ },
+ "dock-pool": {
+  "width": 1120,
+  "height": 780,
+  "variants": [
+   {
+    "file": "dock-pool-480.webp",
+    "width": 480,
+    "height": 334,
+    "bytes": 7018
+   },
+   {
+    "file": "dock-pool-960.webp",
+    "width": 960,
+    "height": 669,
+    "bytes": 19172
+   },
+   {
+    "file": "dock-pool-1120.webp",
+    "width": 1120,
+    "height": 780,
+    "bytes": 24220
+   }
+  ]
+ },
+ "dock-clipboard": {
+  "width": 896,
+  "height": 454,
+  "variants": [
+   {
+    "file": "dock-clipboard-480.webp",
+    "width": 480,
+    "height": 243,
+    "bytes": 8076
+   },
+   {
+    "file": "dock-clipboard-896.webp",
+    "width": 896,
+    "height": 454,
+    "bytes": 19638
+   }
+  ]
+ },
+ "dock-converter": {
+  "width": 472,
+  "height": 436,
+  "variants": [
+   {
+    "file": "dock-converter-472.webp",
+    "width": 472,
+    "height": 436,
+    "bytes": 6754
+   }
+  ]
+ },
+ "dock-taskbar": {
+  "width": 820,
+  "height": 50,
+  "variants": [
+   {
+    "file": "dock-taskbar-480.webp",
+    "width": 480,
+    "height": 29,
+    "bytes": 2760
+   },
+   {
+    "file": "dock-taskbar-820.webp",
+    "width": 820,
+    "height": 50,
+    "bytes": 5378
+   }
+  ]
+ },
+ "dock-dashboard": {
+  "width": 1060,
+  "height": 159,
+  "variants": [
+   {
+    "file": "dock-dashboard-480.webp",
+    "width": 480,
+    "height": 72,
+    "bytes": 3252
+   },
+   {
+    "file": "dock-dashboard-960.webp",
+    "width": 960,
+    "height": 144,
+    "bytes": 8220
+   },
+   {
+    "file": "dock-dashboard-1060.webp",
+    "width": 1060,
+    "height": 159,
+    "bytes": 8906
+   }
+  ]
+ },
+ "careerhub-hero": {
+  "width": 1440,
+  "height": 650,
+  "variants": [
+   {
+    "file": "careerhub-hero-480.webp",
+    "width": 480,
+    "height": 217,
+    "bytes": 5686
+   },
+   {
+    "file": "careerhub-hero-960.webp",
+    "width": 960,
+    "height": 433,
+    "bytes": 15134
+   },
+   {
+    "file": "careerhub-hero-1440.webp",
+    "width": 1440,
+    "height": 650,
+    "bytes": 24976
+   }
+  ]
+ },
+ "careerhub-ai": {
+  "width": 1140,
+  "height": 310,
+  "variants": [
+   {
+    "file": "careerhub-ai-480.webp",
+    "width": 480,
+    "height": 131,
+    "bytes": 4192
+   },
+   {
+    "file": "careerhub-ai-960.webp",
+    "width": 960,
+    "height": 261,
+    "bytes": 12936
+   },
+   {
+    "file": "careerhub-ai-1140.webp",
+    "width": 1140,
+    "height": 310,
+    "bytes": 17908
+   }
+  ]
+ },
+ "careerhub-features": {
+  "width": 1160,
+  "height": 360,
+  "variants": [
+   {
+    "file": "careerhub-features-480.webp",
+    "width": 480,
+    "height": 149,
+    "bytes": 6798
+   },
+   {
+    "file": "careerhub-features-960.webp",
+    "width": 960,
+    "height": 298,
+    "bytes": 21510
+   },
+   {
+    "file": "careerhub-features-1160.webp",
+    "width": 1160,
+    "height": 360,
+    "bytes": 28928
+   }
+  ]
+ },
+ "price-hero": {
+  "width": 740,
+  "height": 560,
+  "variants": [
+   {
+    "file": "price-hero-480.webp",
+    "width": 480,
+    "height": 363,
+    "bytes": 7704
+   },
+   {
+    "file": "price-hero-740.webp",
+    "width": 740,
+    "height": 560,
+    "bytes": 12950
+   }
+  ]
+ },
+ "price-how": {
+  "width": 1440,
+  "height": 370,
+  "variants": [
+   {
+    "file": "price-how-480.webp",
+    "width": 480,
+    "height": 123,
+    "bytes": 3336
+   },
+   {
+    "file": "price-how-960.webp",
+    "width": 960,
+    "height": 247,
+    "bytes": 9644
+   },
+   {
+    "file": "price-how-1440.webp",
+    "width": 1440,
+    "height": 370,
+    "bytes": 18088
+   }
+  ]
+ },
+ "price-finale": {
+  "width": 1360,
+  "height": 300,
+  "variants": [
+   {
+    "file": "price-finale-480.webp",
+    "width": 480,
+    "height": 106,
+    "bytes": 1676
+   },
+   {
+    "file": "price-finale-960.webp",
+    "width": 960,
+    "height": 212,
+    "bytes": 5030
+   },
+   {
+    "file": "price-finale-1360.webp",
+    "width": 1360,
+    "height": 300,
+    "bytes": 7930
+   }
+  ]
+ },
+ "shark-landing": {
+  "width": 840,
+  "height": 820,
+  "variants": [
+   {
+    "file": "shark-landing-480.webp",
+    "width": 480,
+    "height": 469,
+    "bytes": 9912
+   },
+   {
+    "file": "shark-landing-840.webp",
+    "width": 840,
+    "height": 820,
+    "bytes": 21780
+   }
+  ]
+ },
+ "lhv-prototype": {
+  "width": 1280,
+  "height": 800,
+  "variants": [
+   {
+    "file": "lhv-prototype-480.webp",
+    "width": 480,
+    "height": 300,
+    "bytes": 7334
+   },
+   {
+    "file": "lhv-prototype-960.webp",
+    "width": 960,
+    "height": 600,
+    "bytes": 18108
+   },
+   {
+    "file": "lhv-prototype-1280.webp",
+    "width": 1280,
+    "height": 800,
+    "bytes": 24720
+   }
+  ]
+ }
+}

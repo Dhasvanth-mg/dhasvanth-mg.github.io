@@ -1,0 +1,531 @@
+{
+  "_readme": "Single source of truth for every project on the site. See README.md > 'Add a project'. Image ids refer to data/images.manifest.json. demo.kind is one of: hosted | simulation | external | walkthrough | none.",
+  "projects": [
+    {
+      "slug": "lyricscape",
+      "title": "Lyricscape",
+      "tier": "featured",
+      "order": 1,
+      "tagline": "A local-first music player where the lyrics move with the song.",
+      "summary": "Plays Spotify or local audio and renders word-synced lyrics as kinetic typography on a Canvas 2D or WebGL2 stage, with a private listening map, shared listening parties and automatic recap videos.",
+      "period": "Oct 20 – Nov 30, 2026",
+      "categories": ["Audio", "Web app", "Graphics"],
+      "languages": ["TypeScript", "JavaScript", "CSS"],
+      "stack": ["Next.js 16", "React 19", "TypeScript 6", "Tailwind 4", "Zustand", "Zod", "Canvas 2D", "WebGL2", "Node + FFmpeg worker", "Spotify Web Playback SDK"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 59 commits on the default branch are mine (Oct 20 – Nov 30, 2026), made under two display names of the same GitHub account.",
+      "status": "Under active development. The README says live audible Spotify sync is still under investigation.",
+      "theme": { "bg": "#18110f", "fg": "#f6ead8", "accent": "#f2a65a" },
+      "links": {
+        "source": "https://github.com/Dhasvanth-mg/Lyricscape",
+        "docs": [
+          { "label": "Architecture", "url": "https://github.com/Dhasvanth-mg/Lyricscape/blob/main/docs/architecture.md" },
+          { "label": "Lyric sync: measured results", "url": "https://github.com/Dhasvanth-mg/Lyricscape/blob/main/docs/lyric-sync-report.md" },
+          { "label": "Stage modes", "url": "https://github.com/Dhasvanth-mg/Lyricscape/blob/main/docs/stage-modes.md" }
+        ]
+      },
+      "demo": {
+        "kind": "simulation",
+        "route": "/demos/lyricscape/",
+        "label": "Try the lyric stage",
+        "cta": "Play a demo song",
+        "note": "Simulation. This is a small standalone re-creation of the lyric stage that runs the app's own CC0 demo songs and word-timed lyric files. The full app (Spotify, library, parties, recaps) needs a local server and is not hosted here."
+      },
+      "preview": ["lyricscape-gallery", "lyricscape-looks", "lyricscape-coverpop", "lyricscape-turbo"],
+      "visuals": [
+        { "id": "lyricscape-gallery", "alt": "Grid of eleven lyric frames, each in a different art direction, from warm serif type on a dark amber ground to heavy sans on red and yellow blocks.", "caption": "The Auto director picks an art direction per song from its genre, pace, mood and cover. Frames from the repo's look gallery, using invented demo songs." },
+        { "id": "lyricscape-studio", "alt": "The Lyricscape stage with large cream serif lyrics over a sunset cover and the Studio panel open with sliders for beat response, text size, contrast and grain.", "caption": "The Studio panel. Every look can be adjusted; timing is never touched by styling." },
+        { "id": "lyricscape-looks", "alt": "A four-by-four grid of the same two lyric lines rendered in sixteen different typographic styles.", "caption": "The same two lines in sixteen styles from the Phase 1 look research." },
+        { "id": "lyricscape-coverpop", "alt": "Bold italic lyrics 'Happy golden summer' with emoji stickers over a synthwave sunset and grid.", "caption": "A cover-pop look with sticker accents." },
+        { "id": "lyricscape-turbo", "alt": "Six frames of Turbo mode: code-editor lyrics, magnified text, a doodled postcard, a nebula with flying words, eyeball doodles and ASCII road art.", "caption": "Turbo mode scenes, drawn entirely on the GPU." }
+      ],
+      "what": [
+        "Lyricscape turns a song into a typographic performance. It plays through Spotify's browser SDK or from audio you import, reads word-timed lyrics, and draws each word as it is sung using one of many art directions: calm serif type for an intimate ballad, hard-edged blocks for rap, a horizon grid for synth pop.",
+        "Around the stage it has a local library with imported audio and saved lyrics, a private map of where you listened, party mode where guests request songs and vote, and a media worker that cuts recap videos with FFmpeg. It runs entirely on one machine; Supabase, Vercel and R2 are documented as future adapters, not requirements."
+      ],
+      "contribution": [
+        "Sole author in the repository history: 59 commits over six weeks.",
+        "Built the stage renderers (Canvas 2D and WebGL2), the Auto art director and the Studio controls.",
+        "Wrote the lyric pipeline: saved files, bundled demos, LRCLIB and an unofficial Musixmatch fallback that is development-only, with provenance recorded for every saved lyric.",
+        "Wrote an evaluation of lyric-timing accuracy against an independent dataset and published the numbers, including the unflattering ones.",
+        "Open pull requests on the repo hold further unmerged work (a UI overhaul, more looks, Spotify fixes). This page describes the default branch only."
+      ],
+      "decision": {
+        "title": "One pure function draws every frame",
+        "body": "Both renderers draw the same Frame, computed by a pure function of the visual timeline and a time in milliseconds. Because nothing about the frame depends on playback history, scrubbing, rewinding and video export are deterministic and cannot drift from what you saw live. The README's honesty works the same way: the sync report states exactly what was measured and refuses to call anything 'accurate' beyond those numbers.",
+        "source": { "label": "lib/kinetic/frame.ts", "url": "https://github.com/Dhasvanth-mg/Lyricscape/blob/main/lib/kinetic/frame.ts" }
+      },
+      "breakdown": [
+        { "h": "Lyric timing", "p": "Spotify gives playback position, not lyric timestamps, so timing comes from the lyric file. Word-synced files are used as written; line-synced files get their words spread by a syllable heuristic. An optional local aligner (wav2vec2 forced alignment after vocal separation) was measured on 20 Creative Commons songs with 5,693 human-annotated words: median onset error 61 ms, 71.5% of words within 100 ms. On the full mix, without separation, the median was 94 ms but the tail was far worse (p90 11.6 s). The report keeps both." },
+        { "h": "Readability is a guarantee", "p": "The default Clean mode holds ink to 4.5:1 contrast against both ends of the background gradient whatever the cover art or user adjustments are, and calm art directions never cut, burst or shake." },
+        { "h": "Local-first, with swap points", "p": "Server state lives in a JSON store behind repository functions; browser state in IndexedDB. Authorization happens in the domain layer: the only way to get an event member is requireMember(), and non-members receive the same 404 as a missing event. Each future cloud service has a documented swap point." },
+        { "h": "Testing", "p": "The repo has 60 unit and end-to-end test files (Vitest and Playwright). Spotify tests use mocked SDK and API responses; the README says plainly that live audible sync is unverified." }
+      ],
+      "facts": [
+        { "k": "Commits", "v": "59" },
+        { "k": "First / last", "v": "Oct 20 / Nov 30, 2026" },
+        { "k": "Code", "v": "about 66,000 lines of TypeScript, JavaScript and CSS" },
+        { "k": "Tests", "v": "60 test files" }
+      ]
+    },
+    {
+      "slug": "windows-dock",
+      "title": "Windows Dock",
+      "tier": "featured",
+      "order": 2,
+      "tagline": "Restyles the real Windows 11 taskbar in place and puts a dashboard behind it.",
+      "summary": "A native Windows 11 controller that centres Explorer's own taskbar on one glass surface, adds a dashboard for media, calendar, clipboard and files, and shows live status for your coding chats.",
+      "period": "Nov 13 – Dec 3, 2026",
+      "categories": ["Desktop", "Systems", "AI tooling"],
+      "languages": ["C#", "C++", "PowerShell"],
+      "stack": ["C# / .NET", "C++/WinRT", "XAML Diagnostics", "CMake", "PowerShell"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 110 commits are mine (Nov 13 – Dec 3, 2026).",
+      "status": "Under active development. Verified on Windows 11 x64 builds 26200 and 26300 (per the README); other builds are not claimed.",
+      "theme": { "bg": "#0c0c0e", "fg": "#f2efe8", "accent": "#f0b13c" },
+      "links": {
+        "source": "https://github.com/Dhasvanth-mg/windows-dock",
+        "release": "https://github.com/Dhasvanth-mg/windows-dock/releases/tag/screenshots-db154cb",
+        "docs": [
+          { "label": "Architecture", "url": "https://github.com/Dhasvanth-mg/windows-dock/blob/main/docs/ARCHITECTURE.md" },
+          { "label": "Feature tracker", "url": "https://github.com/Dhasvanth-mg/windows-dock/blob/main/docs/feature-tracker.md" }
+        ]
+      },
+      "demo": {
+        "kind": "walkthrough",
+        "route": null,
+        "label": "Walkthrough below",
+        "cta": "See the walkthrough",
+        "note": "Walkthrough. Windows Dock hooks into Windows Explorer, so it cannot run in a browser. The screenshots below are real captures from local verification runs using sample data. No installer or binary is published; the repository's only GitHub release holds older screenshots."
+      },
+      "preview": ["dock-canvas", "dock-skills", "dock-chess", "dock-clipboard"],
+      "visuals": [
+        { "id": "dock-canvas", "alt": "Dark Windows Dock panel titled Release planning showing a mind-map canvas with coloured sticky notes, ellipses and connectors, a tool rail and a minimap.", "caption": "Project canvases: sticky notes, shapes, connectors, a minimap and mind-map keys (Tab adds a branch). Captured Dec 2, 2026." },
+        { "id": "dock-canvas-agents", "alt": "The same canvas with one ellipse selected and a properties pane showing fill, border and line style options.", "caption": "Selecting an item opens its properties. Assistants can propose reviewed edits to a board. Captured Dec 2, 2026." },
+        { "id": "dock-skills", "alt": "Agent skills editor listing a built-in skill-creator and a release-brief skill, with name, instructions and per-agent availability checkboxes.", "caption": "Reusable agent skills: write once, assign to specific assistants, export as SKILL.md. Captured Dec 2, 2026." },
+        { "id": "dock-taskbar", "alt": "The Windows 11 taskbar centred in a rounded glass bar with app icons, a dashboard button and four small status slots.", "caption": "The native taskbar after attachment. Older capture from Nov 13, 2026; the layout has evolved since." },
+        { "id": "dock-dashboard", "alt": "Wide dashboard panel above the taskbar with media controls, quick toggles, a calendar tile, weather and CPU and memory meters.", "caption": "The first dashboard: media, controls, calendar, weather and system stats. Older capture from Nov 13, 2026." },
+        { "id": "dock-clipboard", "alt": "Clipboard history panel with a pinned text item, a PDF and an image on the shelf and a preview pane.", "caption": "Clipboard history and document shelf, with raw-format inspection. Captured Nov 27, 2026." },
+        { "id": "dock-converter", "alt": "Calculator panel converting '56 kb to mb' to 0.056 Mb, with a history list.", "caption": "Unit-aware calculator, also reachable from global search. Captured Nov 17, 2026." },
+        { "id": "dock-chess", "alt": "Chess board in the Play tab with a computer opponent, move list and difficulty controls.", "caption": "The Play tab holds small games, including chess against a computer. Captured Nov 27, 2026." },
+        { "id": "dock-pool", "alt": "Eight-ball pool table with a racked triangle and a cue ball, aim guide and power slider.", "caption": "Pool with practice, computer and two-player modes. Captured Nov 27, 2026." }
+      ],
+      "what": [
+        "Windows Dock does not replace the Windows taskbar. It attaches to Explorer's own XAML tree, centres the native app list, tray and clock on one frosted-glass surface, and adds a dashboard button. App switching, jump lists, previews, Start, notifications and Quick Settings all remain Explorer features.",
+        "Behind the button is a dashboard: media sessions, a calendar and local reminders, a focus timer, system stats, clipboard history, a document shelf, project canvases, and a coding-chats panel whose four taskbar slots animate as your coding assistants work, finish or ask for approval."
+      ],
+      "contribution": [
+        "Sole author in the git history: 110 commits in three weeks, about 44,000 lines of C# and C++, plus PowerShell scripts and a test project.",
+        "Designed and built the native controller, the dashboard and the widget set listed in the README.",
+        "Wrote the layout inspector (NativeTaskbar.exe --inspect) that reports clipping and overlap as JSON with distinct exit codes, so attachment can be verified from a script.",
+        "Third-party code under third_party/ is not mine and is not counted here."
+      ],
+      "decision": {
+        "title": "Attach reversibly, and prove the layout",
+        "body": "Explorer's XAML tree is an undocumented implementation detail, so the controller treats it as hostile ground. It changes only layout and paint properties on Explorer's XAML dispatcher, inserts a single non-interactive glass background and one button, and leaves every native button with its original input handlers. It captures the original values so a stop event or process exit restores them. Attachment is limited to builds it has been verified on and guarded by runtime layout checks; if Explorer rejects the subscription it leaves the native buttons unobstructed instead of mounting a second panel over them.",
+        "source": { "label": "docs/ARCHITECTURE.md", "url": "https://github.com/Dhasvanth-mg/windows-dock/blob/main/docs/ARCHITECTURE.md" }
+      },
+      "breakdown": [
+        { "h": "Two processes, one surface", "p": "A small x64 C++/WinRT controller connects to Explorer through the XAML Diagnostics API. The dashboard is a separate on-demand process that exits about 20 seconds after hiding once its jobs finish; a smaller background process keeps chat status and focus timers current." },
+        { "h": "Coding-chat status without guessing", "p": "The grid reads local desktop metadata and turn events, so cloud-only chats can be missing, and the README says so. One-time tool approvals can be answered from the dock; after 30 seconds the dock yields to the provider's own approval flow, and the stored payload is removed when the request ends." },
+        { "h": "Privacy choices", "p": "Clipboard and shelf data is encrypted locally with a key protected by the Windows user account, source clipboard-history exclusions are respected, and the file library is excluded from assistant and MCP access." },
+        { "h": "Verification", "p": "A test project covers the dock logic, and native attachment was checked live on builds 26200 and 26300. Secondary and vertical taskbars are explicitly documented as needing independent verification." }
+      ],
+      "facts": [
+        { "k": "Commits", "v": "110" },
+        { "k": "First / last", "v": "Nov 13 / Dec 3, 2026" },
+        { "k": "Code", "v": "about 44,000 lines of C# and C++" },
+        { "k": "Platform", "v": "Windows 11 x64, build 26200+" }
+      ]
+    },
+    {
+      "slug": "careerhub",
+      "title": "CareerHub AI",
+      "tier": "featured",
+      "order": 3,
+      "tagline": "A job-search workspace whose AI has to show its evidence.",
+      "summary": "Tracks applications, captures job postings, and gives resume and cover-letter feedback in which every quoted claim is checked against your own documents. Live on Vercel; a sample-data board runs here.",
+      "period": "Oct 17 – Oct 20, 2026",
+      "categories": ["Web app", "AI", "Full-stack"],
+      "languages": ["TypeScript", "SQL (Postgres)"],
+      "stack": ["Next.js", "React", "TypeScript", "Supabase (Auth, Postgres with RLS, Storage)", "Groq", "Zod", "Vitest", "Playwright"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 33 commits are mine (Oct 17 – Oct 20, 2026).",
+      "status": "Deployed on Vercel. Sign-in is required for the real app, so the AI features are not demonstrated on this site.",
+      "theme": { "bg": "#eceeff", "fg": "#14143a", "accent": "#3f35c9" },
+      "links": {
+        "source": "https://github.com/Dhasvanth-mg/CareerHub",
+        "live": "https://careerhub-woad.vercel.app",
+        "docs": [
+          { "label": "Launch plan and decisions", "url": "https://github.com/Dhasvanth-mg/CareerHub/blob/main/docs/LAUNCH_PLAN.md" },
+          { "label": "Product spec", "url": "https://github.com/Dhasvanth-mg/CareerHub/blob/main/docs/PRODUCT_SPEC.md" }
+        ]
+      },
+      "demo": {
+        "kind": "simulation",
+        "route": "/demos/careerhub/",
+        "label": "Try the application board",
+        "cta": "Open the sample board",
+        "note": "Simulation. A small board with invented sample data, running only in your browser. It reproduces the idea of the stage board, Action Center and timeline; it is not the real app and does no AI analysis. The real app is at the live link."
+      },
+      "preview": ["careerhub-hero", "careerhub-features", "careerhub-ai"],
+      "visuals": [
+        { "id": "careerhub-hero", "alt": "CareerHub AI landing page: headline 'Your job search, one clear climb' beside six ascending stage columns from Saved to Offer.", "caption": "The live landing page. The staircase visualises the application stages: Saved, Prep, Applied, Assess, Interview, Offer." },
+        { "id": "careerhub-features", "alt": "Three feature blurbs: keep every application in view, prepare from what you have actually done, decide with the full picture.", "caption": "What the product promises, from the live site." },
+        { "id": "careerhub-ai", "alt": "Dark panel titled 'AI that shows its work' listing three guarantees about quotes, approval and prompt safety.", "caption": "The product's stance on AI, from the live site: quotes are checked, nothing is changed without approval." }
+      ],
+      "what": [
+        "CareerHub keeps a student's or early-career job search in one connected place: a Kanban board and table of applications, an Action Center that surfaces what needs attention, calendars with .ics import and export, CSV import from an existing spreadsheet, interview rounds with prep and debriefs, contacts and referrals, offers compared side by side, and analytics that never count an unknown outcome as a rejection.",
+        "The AI only suggests. Job Capture extracts fields from a pasted posting; Resume and Cover Letter Studios analyse requirement by requirement; a per-application copilot answers only from that application's record. Nothing is saved, sent or changed until the user approves it."
+      ],
+      "contribution": [
+        "Sole author in the git history: 33 commits over four days.",
+        "Planned the build in docs/LAUNCH_PLAN.md and wrote down the stack trade-offs before writing code.",
+        "Built the app on Next.js route handlers and Supabase, with row-level security policies spread across 11 SQL migrations.",
+        "Wrote the grounding layer for AI output and the unit and end-to-end test suites (21 test files).",
+        "Ran a UI overhaul (the 'Ascent' design system) and merged it on Oct 20."
+      ],
+      "decision": {
+        "title": "A quote the model cannot back up is never shown",
+        "body": "Model output is not trusted as evidence. locateQuote() normalises whitespace and case and checks that a quoted passage genuinely appears in the user's resume, the job posting or an evidence item; quotes shorter than eight characters are rejected, and a quote that is not found is dropped rather than displayed. Untrusted text is also fenced so a posting cannot close the data block it is placed in and give the model instructions. The same principle shows up in the product copy: uncertain fields are flagged, and pay is never estimated or converted.",
+        "source": { "label": "src/lib/ai/grounding.ts", "url": "https://github.com/Dhasvanth-mg/CareerHub/blob/main/src/lib/ai/grounding.ts" }
+      },
+      "breakdown": [
+        { "h": "A stack chosen for a 24-hour slice", "p": "The launch plan replaces a FastAPI, Redis and S3 design with Next.js route handlers, Supabase Auth, Postgres and Storage, and says what that cost: one repo, one language and one deploy, at the price of departing from the original README. Analysis runs synchronously in a route handler with a 60-second ceiling, so there is no queue or worker." },
+        { "h": "Authorization in the database", "p": "Row-level security policies give per-user access without hand-written checks in each handler. Documents sit in a private bucket and are served by short-lived signed URLs; shared progress links are read-only, expire by themselves and show only companies, roles, stages and dates." },
+        { "h": "Dates and time zones", "p": "Tasks use timezone-safe due dates, and imported calendar events are converted and de-duplicated so re-importing the same .ics file never creates copies." }
+      ],
+      "facts": [
+        { "k": "Commits", "v": "33" },
+        { "k": "First / last", "v": "Oct 17 / Oct 20, 2026" },
+        { "k": "Code", "v": "about 21,000 lines of TypeScript and SQL" },
+        { "k": "Migrations / tests", "v": "11 / 21 test files" }
+      ]
+    },
+    {
+      "slug": "little-happy-valley",
+      "title": "Little Happy Valley",
+      "tier": "featured",
+      "order": 4,
+      "tagline": "A browser exploration game, started with a spec and a walking proof.",
+      "summary": "An early prototype of an isometric open-world sandbox inspired by State College, with an offline compiler that turns building footprints into streamable world chunks. A fictional block is playable here.",
+      "period": "Nov 10, 2026",
+      "categories": ["Game", "Graphics", "Geodata"],
+      "languages": ["TypeScript"],
+      "stack": ["TypeScript", "Three.js", "Vite", "Playwright", "Node test runner"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 16 commits on the p1-walking-proof branch are mine, all made on Nov 10, 2026.",
+      "status": "Prototype only. The walking proof lives on the p1-walking-proof branch; the default branch holds specifications. The playable scene uses a fictional block, pending a geographic data-rights review.",
+      "theme": { "bg": "#263640", "fg": "#f1f2e6", "accent": "#e2b977" },
+      "links": {
+        "source": "https://github.com/Dhasvanth-mg/little-happy-valley/tree/p1-walking-proof",
+        "docs": [
+          { "label": "Design docs (default branch)", "url": "https://github.com/Dhasvanth-mg/little-happy-valley/tree/main/docs" }
+        ]
+      },
+      "demo": {
+        "kind": "hosted",
+        "route": "/demos/little-happy-valley/",
+        "label": "Walk the prototype",
+        "cta": "Walk around",
+        "note": "Hosted as built. This is the unmodified Vite build of the p1-walking-proof branch (commit 067efb4); the only additions are the portfolio's back-to-portfolio bar. Needs WebGL. Controls: WASD or arrow keys, Shift to sprint, scroll to zoom."
+      },
+      "preview": ["lhv-prototype"],
+      "visuals": [
+        { "id": "lhv-prototype", "alt": "Isometric view of a fictional city block with four coloured buildings, a crossroads and sage-green ground, with a small HUD in the corner.", "caption": "The walking proof: a synthetic block, orthographic Three.js scene, pixel-aligned rendering. Captured from the hosted build." }
+      ],
+      "what": [
+        "Little Happy Valley is planned as a single-player, browser-first, 2.5D isometric exploration sandbox with a recognisable geography, procedurally generated buildings and interiors, and chunk streaming. The repository started as a set of binding specifications (product, architecture, data schemas, geodata licensing, procedural generation, art direction, testing) and then grew a first runnable proof.",
+        "The playable build is deliberately small: walk and sprint through a fictional block with collision against building footprints, zoom, and a repeatable day-and-night lighting cycle. It exists to prove the rendering and the data pipeline before any real map data is used."
+      ],
+      "contribution": [
+        "Sole author in the git history: 3 commits on the default branch and 16 on the p1-walking-proof branch, all on Nov 10, 2026.",
+        "Wrote the specification set and the locked decisions table (stack, rendering, hosting at $0, persistence in IndexedDB, no multiplayer in the first release).",
+        "Built the walking proof, the projected-coordinate definitions, and an offline world compiler that turns footprint data into stable chunks, with unit tests and a browser test.",
+        "About 400 lines of source in the prototype. It is small on purpose and not a finished game."
+      ],
+      "decision": {
+        "title": "Compile the world offline, deterministically",
+        "body": "Rather than hand-placing buildings, footprints are projected into one coordinate system and compiled by an offline tool into chunks. The compiler validates the snapshot (version, provenance, coordinate metadata), then emits a manifest stamped with a content hash, so a new area can be added without rebuilding roads and buildings by hand. The history shows the cost of that rigour: one commit fixes a signed-zero bug that would have put the same point in two different chunks. The data-rights question is handled the same way: the playable scene stays synthetic until the geographic source review is done.",
+        "source": { "label": "tools/world-compiler", "url": "https://github.com/Dhasvanth-mg/little-happy-valley/tree/p1-walking-proof/tools/world-compiler" }
+      },
+      "breakdown": [
+        { "h": "Rendering", "p": "An orthographic Three.js scene with a fixed isometric camera offset that tracks the player, plus bounded zoom. Screen-right maps to +X/−Z so keyboard movement matches the isometric view." },
+        { "h": "Scope control", "p": "The README lists non-goals for Alpha 0.1 (multiplayer, paid APIs, missions, economy, photorealism, exact reconstruction of non-public interiors) and says interiors are plausible fictional layouts, not real floor plans." },
+        { "h": "Checks", "p": "Movement, coordinate, chunk and compiler logic have tests run with the Node test runner, and a Playwright spec covers walking; the repo runs them in a GitHub Actions workflow." }
+      ],
+      "facts": [
+        { "k": "Commits", "v": "16 on the prototype branch (3 on main)" },
+        { "k": "Date", "v": "Nov 10, 2026" },
+        { "k": "Prototype code", "v": "about 400 lines of TypeScript" },
+        { "k": "Status", "v": "Walking proof, synthetic data" }
+      ]
+    },
+    {
+      "slug": "price-is-right",
+      "title": "Rho Price Is Right",
+      "tier": "featured",
+      "order": 5,
+      "tagline": "A real-estate guessing game that a room of phones plays together.",
+      "summary": "A host runs a projector view while guests join from their phones by QR code and guess the asking price of ten real properties. Built for a Rho Epsilon Iota game night; live on Vercel.",
+      "period": "Oct 25, 2026",
+      "categories": ["Web app", "Game", "Realtime"],
+      "languages": ["TypeScript", "SQL (Postgres)"],
+      "stack": ["Next.js", "TypeScript", "Supabase (Postgres, Realtime, Storage)", "Vercel", "Vitest", "Playwright"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 6 commits are mine, made on Oct 25, 2026. The README describes it as a real-estate game night for Rho Epsilon Iota.",
+      "status": "Deployed on Vercel. Hosting needs the admin password, so the host view is not demonstrated here; a solo round is.",
+      "theme": { "bg": "#10131b", "fg": "#e9eefc", "accent": "#a9c4ff" },
+      "links": {
+        "source": "https://github.com/Dhasvanth-mg/REI-Price-is-right",
+        "live": "https://rei-price-is-right.vercel.app"
+      },
+      "demo": {
+        "kind": "simulation",
+        "route": "/demos/price-is-right/",
+        "label": "Play a solo round",
+        "cta": "Guess a price",
+        "note": "Simulation. A single-player round using the game's real scoring rules (tiers, exact bonus, final-round multiplier) on ten of its properties' public facts. There is no room, host or multiplayer here, and listing photos are not reproduced; the live site runs the real multiplayer game."
+      },
+      "preview": ["price-hero", "price-how", "price-finale"],
+      "visuals": [
+        { "id": "price-hero", "alt": "Dark landing page with the headline 'The Price Is Right.' and buttons to join or host a game.", "caption": "The live landing page (listing photo cropped out of this capture)." },
+        { "id": "price-how", "alt": "Three cards: Join the room, Check the property, Submit your price.", "caption": "How a round works, from the live site." },
+        { "id": "price-finale", "alt": "A panel announcing the final round at a private island in the Bahamas for double points.", "caption": "The final round is worth double points." }
+      ],
+      "what": [
+        "Players scan a QR code, pick a name and emoji, look at a property, and lock in a guess before the server deadline. Closest guesses score the most; after each reveal the host shows round results and a cumulative leaderboard. There are team and wager options, name filtering, and CSV export for the host.",
+        "The collection contains ten real properties in an escalating order, from State College homes to a private island, with prices stored as user-supplied snapshots that are never refreshed automatically."
+      ],
+      "contribution": [
+        "Sole author in the git history: 6 commits in one day.",
+        "Designed the room, round and scoring flow, the host dashboard, and the Supabase schema and migration.",
+        "Built a local fallback so the whole game runs on a laptop for multiple phones on one Wi-Fi network without Supabase, and deliberately disabled it on Vercel.",
+        "Kept unknowns unknown: island acreage is not presented as interior floor area, and the README records which listing details were checked against listing pages."
+      ],
+      "decision": {
+        "title": "One revisioned document per game, authoritative on the server",
+        "body": "Each game is a private JSON document in Postgres, written only through an atomic compare-and-swap on a revision number. Host actions must carry the revision they saw and an idempotency key, so a double-tap or a stale tab cannot apply twice. Guess authorisation, deadlines, scoring and answer redaction all run on the server; the anonymous Supabase client can read no private tables and Realtime only publishes room code and revision, after which clients fetch a redacted view. Polling and reconnect fallbacks cover flaky venue Wi-Fi. The README is candid that this is simpler than the normalised schema in the original brief, on purpose, for a small event.",
+        "source": { "label": "lib/engine.ts and the README's 'Persistence and access'", "url": "https://github.com/Dhasvanth-mg/REI-Price-is-right/blob/main/lib/engine.ts" }
+      },
+      "breakdown": [
+        { "h": "Scoring", "p": "pointsFor() converts a guess to a percentage error and finds the first tier it falls inside. Defaults are 10, 7, 5 and 2 points for errors within 2%, 5%, 10% and 20%, plus a 5-point bonus for an exact guess and a 2x multiplier on the final round. Optional rules include closest-without-going-over and point wagers." },
+        { "h": "Access", "p": "The host signs in with an event admin password and a signed HTTP-only cookie rather than user accounts. There is no production fallback password, and the app refuses local storage on Vercel because function filesystems are not shared." },
+        { "h": "Tests", "p": "Five test files cover the engine and flows (Vitest and Playwright)." }
+      ],
+      "facts": [
+        { "k": "Commits", "v": "6" },
+        { "k": "Date", "v": "Oct 25, 2026" },
+        { "k": "Code", "v": "about 5,000 lines of TypeScript and SQL" },
+        { "k": "Properties", "v": "10 in the live game" }
+      ]
+    },
+    {
+      "slug": "rei-shark-tank",
+      "title": "REI Shark Tank",
+      "tier": "archive",
+      "order": 10,
+      "tagline": "A second game night: start with a fictional $1,000,000 and out-invest the room.",
+      "summary": "A multiplayer investing game with fictional figures for the same organisation, with player, big-screen and admin views. Live on Vercel.",
+      "period": "Nov 8, 2026",
+      "categories": ["Web app", "Game", "Realtime"],
+      "languages": ["TypeScript", "SQL (Postgres)"],
+      "stack": ["Next.js", "TypeScript", "Supabase"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 5 commits are mine (Nov 8, 2026), under two git author names.",
+      "status": "Deployed on Vercel. The repository's README is still the create-next-app template.",
+      "theme": { "bg": "#10234a", "fg": "#f4f0e6", "accent": "#9bb8f0" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/rei-shark-tank", "live": "https://rei-shark-tank.vercel.app" },
+      "demo": { "kind": "external", "route": null, "label": "Live site", "cta": "Open the live game", "note": "Presented through its existing Vercel deployment. Joining needs a room code from a host, so no round can be started from the landing page alone." },
+      "preview": ["shark-landing"],
+      "visuals": [
+        { "id": "shark-landing", "alt": "Navy landing page with a logo, the title Real Estate Shark Tank, and fields to join with a room code or host a game.", "caption": "The live landing page." }
+      ],
+      "what": [
+        "Players start with a fictional $1,000,000, build a portfolio of properties and survive market events. The code has routes for players (/play), a projector (/screen) and the host (/admin), a property generator, and Supabase migrations, eight in total. The footer says its properties and figures are illustrative and fictional."
+      ],
+      "contribution": ["Sole author in the git history: 5 commits on Nov 8, 2026."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "5" }, { "k": "Date", "v": "Nov 8, 2026" }, { "k": "Code", "v": "about 4,400 lines" }]
+    },
+    {
+      "slug": "stock-analyser",
+      "title": "NSE Stock Analyser",
+      "tier": "archive",
+      "order": 11,
+      "tagline": "A Streamlit dashboard for screening and analysing Indian stocks.",
+      "summary": "A home dashboard plus six pages: screener, AI analysis, compare, news, a market-cap heatmap and a deep search. Uses the TradingView screener as its bulk data source and Groq for the written analysis.",
+      "period": "May 31 – Jun 11, 2026",
+      "categories": ["Data", "AI", "Web app"],
+      "languages": ["Python"],
+      "stack": ["Streamlit", "yfinance", "pandas", "Plotly", "ECharts", "Groq (llama)", "feedparser"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 32 commits are mine (May 31 – Jun 11, 2026).",
+      "status": "Source only here. It needs a Python server, network access to market-data providers and a Groq key, so it is not hosted on this site and no screenshots were verified.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/stock-analyser" },
+      "demo": { "kind": "none", "route": null, "label": "Source only", "cta": "Read the source", "note": "No demo. Running it requires a Groq API key and live market-data requests, which this site deliberately does not include." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "A multi-page Streamlit app over NSE-listed stocks. The home page shows a dashboard and watchlist; other pages screen the market, ask an LLM for an analysis of one stock with recent news in context, compare stocks, read news and sentiment, and draw a market-cap treemap heatmap that can be filtered by Blue Chip, Large, Mid and Small cap.",
+        "The data layer prefers one bulk request to TradingView's screener API over per-stock calls, so it works from a cloud host without credentials; API keys are read from the environment or Streamlit secrets."
+      ],
+      "contribution": ["Sole author in the git history: 32 commits over eleven days, about 3,300 lines of Python."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "32" }, { "k": "Dates", "v": "May 31 – Jun 11, 2026" }, { "k": "Code", "v": "about 3,300 lines of Python" }]
+    },
+    {
+      "slug": "crypton",
+      "title": "Crypton",
+      "tier": "archive",
+      "order": 12,
+      "tagline": "Contributions to a team security prototype for AI-agent authorisation.",
+      "summary": "A Rust and Python prototype exploring identity, delegation and pre-execution authorisation for AI agents. I contributed the policy gateway and parts of the risk and policy engines.",
+      "period": "Mar 16 – Jun 24, 2026",
+      "categories": ["Security", "Systems"],
+      "languages": ["Rust", "Python"],
+      "stack": ["Rust", "Python", "Postgres", "WebAuthn"],
+      "collab": "contributor",
+      "role": "Contributor, not the owner",
+      "roleDetail": "The repository belongs to Aryanvirpsu. GitHub lists 127 commits in total across four contributor accounts, 5 of them mine.",
+      "status": "A team project that I only partly worked on. The repository's own homepage link is a Vercel deployment.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Aryanvirpsu/Crypton-DI", "live": "https://crypton-di.vercel.app" },
+      "demo": { "kind": "external", "route": null, "label": "Owner's deployment", "cta": "Open the owner's site", "note": "Presented through the repository owner's own deployment. It is theirs, not mine, and I haven't re-hosted it." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "Crypton explores how identity and authority should move through action-taking AI agent workflows: a Rust and Postgres service for WebAuthn passkey authentication, and a Python lab in which agents get their own identity, delegated authority that can only narrow at each hop, and a deterministic authorisation pipeline the model cannot override."
+      ],
+      "contribution": [
+        "Five commits of mine, dated Mar 16 to Jun 24, 2026: the crypton-gateway policy gateway with metrics and diagnostics; an adaptive risk-scoring engine with policy overrides, an org graph and golden tests; a standalone adaptive policy-engine scaffold; and integration fixes between the gateway and the risk engine.",
+        "Everything else in the repository is the work of the other contributors."
+      ],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "My commits", "v": "5 of 127" }, { "k": "Dates", "v": "Mar 16 – Jun 24, 2026" }]
+    },
+    {
+      "slug": "red-flag-green-flag",
+      "title": "Red Flag, Green Flag",
+      "tier": "archive",
+      "order": 13,
+      "tagline": "A swipe-card triage drill in a single HTML file.",
+      "summary": "Swipe right to escalate a red flag, left to reassure a green flag. One self-contained HTML file with pastel styling, built around a set of clinical case cards.",
+      "period": "Sep 7 – Sep 8, 2026",
+      "categories": ["Web app", "Game"],
+      "languages": ["HTML", "CSS", "JavaScript"],
+      "stack": ["Vanilla JavaScript", "CSS"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 8 commits are mine (Sep 7 – 8, 2026). The case content is marked as belonging to a third-party organisation's internal training material.",
+      "status": "Not hosted on this site. The page labels its content as internal-use training material of another organisation, so I have not copied it onto this domain.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/appthing" },
+      "demo": { "kind": "none", "route": null, "label": "Source only", "cta": "Read the source", "note": "No hosted demo, because the case content is not mine to republish." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "A card-swipe quiz: each case asks whether to escalate now (red flag) or manage routinely (green flag), with drag-to-swipe gestures, buttons and spring animations that honour reduced-motion settings. It is one 34 KB HTML file with no dependencies beyond a Google Fonts stylesheet."
+      ],
+      "contribution": ["Sole author in the git history: 8 commits over two days."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "8" }, { "k": "Size", "v": "one 34 KB HTML file" }]
+    },
+    {
+      "slug": "reina",
+      "title": "REInA",
+      "tier": "archive",
+      "order": 14,
+      "tagline": "A command-line tool that ranks ZIP codes for real-estate investing.",
+      "summary": "Loads Redfin market data into SQLite, finds ZIP codes within a radius, scores them on days on market, demand and price, and charts the top results.",
+      "period": "May 23, 2025",
+      "categories": ["Data", "CLI"],
+      "languages": ["Python"],
+      "stack": ["Python", "pandas", "SQLite", "geopy", "matplotlib"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 5 commits are mine (May 23, 2025).",
+      "status": "Source only. The Redfin data file is an external download that is not in the repository.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/REInA" },
+      "demo": { "kind": "none", "route": null, "label": "Source only", "cta": "Read the source", "note": "No demo: it needs a large external dataset and a local Python environment." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "Search by ZIP and radius or by city or state. The score combines a days-on-market score (shorter is better), a demand score (homes sold divided by inventory) and a price score, and the top ZIPs are drawn as a colour-coded bar chart. Helper scripts convert Redfin's TSV into the database and generate ZIP coordinates."
+      ],
+      "contribution": ["Sole author in the git history: 5 commits in one day."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "5" }, { "k": "Date", "v": "May 23, 2025" }]
+    },
+    {
+      "slug": "transcribe-plus-plus",
+      "title": "Transcribe++",
+      "tier": "archive",
+      "order": 15,
+      "tagline": "Speech to text that also finds a picture for what you said.",
+      "summary": "Records short audio clips, transcribes them, extracts keywords with NLTK and opens a matching image, storing keyword-to-URL pairs in SQLite.",
+      "period": "Mar 23, 2025",
+      "categories": ["Audio", "CLI", "AI"],
+      "languages": ["Python"],
+      "stack": ["Python", "sounddevice", "SpeechRecognition", "NLTK", "SQLite", "Google Custom Search"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "All 3 commits are mine (Mar 23, 2025).",
+      "status": "Source only. It needs a microphone, a Google API key and a search-engine id.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/Transcribeplusplus" },
+      "demo": { "kind": "none", "route": null, "label": "Source only", "cta": "Read the source", "note": "No demo: it needs a microphone, a local console and API credentials." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "A menu-driven console app. It records WAV clips, sends them to Google's speech recognition, keeps only the nouns as keywords, searches Google Images for each, and logs keywords and errors with timestamps. Keyword and URL pairs can be imported and exported as text."
+      ],
+      "contribution": ["Sole author in the git history: 3 commits in one day."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "3" }, { "k": "Date", "v": "Mar 23, 2025" }]
+    },
+    {
+      "slug": "soundtrack",
+      "title": "SoundTrack.py",
+      "tier": "archive",
+      "order": 16,
+      "tagline": "A desktop Spotify companion that logs plays and maps where you listened.",
+      "summary": "A Tkinter app on top of Spotipy with a SQLite play-history database, folium map output, and separate 'roast' and 'rewind' modules.",
+      "period": "Mar 30, 2025",
+      "categories": ["Audio", "Desktop"],
+      "languages": ["Python"],
+      "stack": ["Python", "Tkinter", "Spotipy", "SQLite", "folium"],
+      "collab": "solo",
+      "role": "Sole author in the git history",
+      "roleDetail": "The repository has one commit, mine (Mar 30, 2025).",
+      "status": "Source only; early work. It needs a Spotify developer account and a desktop session.",
+      "theme": { "bg": "#f4f1ea", "fg": "#1b1b18", "accent": "#7a3d00" },
+      "links": { "source": "https://github.com/Dhasvanth-mg/SoundTrack.py" },
+      "demo": { "kind": "none", "route": null, "label": "Source only", "cta": "Read the source", "note": "No demo: it needs a Spotify developer app and a desktop environment." },
+      "preview": [],
+      "visuals": [],
+      "what": [
+        "The main module defines a database manager and a Spotify player window, with playlist and album pages; companion scripts add a database 'roaster' and a Spotify 'rewind'. Play locations are geocoded and written out as an interactive folium map."
+      ],
+      "contribution": ["Sole author in the git history: one commit."],
+      "decision": null,
+      "breakdown": [],
+      "facts": [{ "k": "Commits", "v": "1" }, { "k": "Date", "v": "Mar 30, 2025" }]
+    }
+  ]
+}

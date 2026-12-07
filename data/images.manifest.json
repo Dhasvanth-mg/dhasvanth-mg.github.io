@@ -1,0 +1,145 @@
+{
+  "_note": "Source images live in assets-src/ (not committed). Run `npm run images` after changing this file. crop is [left, top, width, height] in source pixels.",
+  "images": [
+    {
+      "id": "lyricscape-studio",
+      "src": "lyricscape/studio.png"
+    },
+    {
+      "id": "lyricscape-coverpop",
+      "src": "lyricscape/coverpop.png"
+    },
+    {
+      "id": "lyricscape-gallery",
+      "src": "lyricscape/gallery.png",
+      "crop": [
+        0,
+        0,
+        849,
+        1000
+      ]
+    },
+    {
+      "id": "lyricscape-looks",
+      "src": "lyricscape/classic-words.jpg"
+    },
+    {
+      "id": "lyricscape-turbo",
+      "src": "lyricscape/turbo.png"
+    },
+    {
+      "id": "lyricscape-identity",
+      "src": "lyricscape/identity.png"
+    },
+    {
+      "id": "dock-canvas",
+      "src": "windows-dock/canvas.png"
+    },
+    {
+      "id": "dock-canvas-agents",
+      "src": "windows-dock/canvas-agents.png"
+    },
+    {
+      "id": "dock-skills",
+      "src": "windows-dock/skills.png"
+    },
+    {
+      "id": "dock-chess",
+      "src": "windows-dock/chess.png"
+    },
+    {
+      "id": "dock-pool",
+      "src": "windows-dock/pool.png"
+    },
+    {
+      "id": "dock-clipboard",
+      "src": "windows-dock/clipboard.png"
+    },
+    {
+      "id": "dock-converter",
+      "src": "windows-dock/converter.png"
+    },
+    {
+      "id": "dock-taskbar",
+      "src": "windows-dock/taskbar.png"
+    },
+    {
+      "id": "dock-dashboard",
+      "src": "windows-dock/dashboard.png"
+    },
+    {
+      "id": "careerhub-hero",
+      "src": "careerhub/full.png",
+      "crop": [
+        0,
+        0,
+        1440,
+        650
+      ]
+    },
+    {
+      "id": "careerhub-ai",
+      "src": "careerhub/full.png",
+      "crop": [
+        150,
+        1120,
+        1140,
+        310
+      ]
+    },
+    {
+      "id": "careerhub-features",
+      "src": "careerhub/full.png",
+      "crop": [
+        140,
+        680,
+        1160,
+        360
+      ]
+    },
+    {
+      "id": "price-hero",
+      "src": "price-is-right/full.png",
+      "crop": [
+        0,
+        100,
+        740,
+        560
+      ]
+    },
+    {
+      "id": "price-how",
+      "src": "price-is-right/full.png",
+      "crop": [
+        0,
+        850,
+        1440,
+        370
+      ]
+    },
+    {
+      "id": "price-finale",
+      "src": "price-is-right/full.png",
+      "crop": [
+        40,
+        1260,
+        1360,
+        300
+      ]
+    },
+    {
+      "id": "shark-landing",
+      "src": "shark-tank/landing.png",
+      "crop": [
+        300,
+        80,
+        840,
+        820
+      ]
+    },
+    {
+      "id": "lhv-prototype",
+      "src": "lhv.png"
+    }
+  ]
+}

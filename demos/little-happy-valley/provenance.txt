@@ -1,0 +1,2 @@
+app/ is the unmodified output of `vite build --base=./` for Dhasvanth-mg/little-happy-valley, branch p1-walking-proof, commit 067efb4cfa5ee08e90ef04061a7ca30f09d7796a.
+Rebuild: git checkout p1-walking-proof && npm ci && npx vite build --base=./ then replace app/ with dist/.

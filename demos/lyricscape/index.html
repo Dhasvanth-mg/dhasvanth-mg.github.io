@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lyricscape lyric stage (simulation)</title>
+<!--SHELL_HEAD-->
+<link rel="stylesheet" href="./stage.css">
+<script type="module" src="./stage.js"></script>
+</head>
+<body class="demo-body">
+<!--SHELL_BAR-->
+<main class="demo-main">
+  <div class="app">
+    <section class="screen" aria-label="Lyric stage">
+      <canvas id="stage" role="img" aria-label="Animated lyrics. The current line is also shown as text below the stage."></canvas>
+      <button id="big-play" class="big-play" type="button" aria-label="Play">
+        <span aria-hidden="true">▶</span> Play <span id="big-title">a demo song</span>
+      </button>
+      <button id="fs" class="icon-btn" type="button" aria-label="Full screen stage">⛶</button>
+    </section>
+    <p class="caption" id="caption" aria-live="off"><span class="sr-only">Current line: </span><span id="line">Press play to start.</span></p>
+
+    <section class="controls" aria-label="Controls">
+      <div class="transport">
+        <button id="play" class="btn-play" type="button" aria-pressed="false">Play</button>
+        <label class="scrub"><span class="sr-only">Seek</span>
+          <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+        </label>
+        <output id="time" class="time">0:00 / 0:00</output>
+      </div>
+
+      <fieldset>
+        <legend>Song</legend>
+        <div class="choices" id="songs"></div>
+      </fieldset>
+      <fieldset>
+        <legend>Look</legend>
+        <div class="choices" id="looks"></div>
+      </fieldset>
+
+      <div class="opts">
+        <label class="opt"><input id="motion" type="checkbox" checked> Motion and beat pulse</label>
+        <label class="opt">Sync offset <output id="off-val">0 ms</output>
+          <input id="offset" type="range" min="-500" max="500" value="0" step="10">
+        </label>
+      </div>
+    </section>
+
+    <section class="readout" aria-label="How a frame is computed">
+      <h2>Frame inspector</h2>
+      <p>Every frame is a pure function of the song's timeline and one number: the time. Drag the seek bar anywhere and the stage lands on exactly the frame it would have shown live. The real app uses the same idea so scrubbing and video export cannot drift from playback.</p>
+      <dl class="inspect">
+        <div><dt>t</dt><dd id="r-t">0 ms</dd></div>
+        <div><dt>line</dt><dd id="r-line">–</dd></div>
+        <div><dt>word</dt><dd id="r-word">–</dd></div>
+        <div><dt>beat pulse</dt><dd id="r-pulse">0.00</dd></div>
+        <div><dt>text contrast</dt><dd id="r-contrast">–</dd></div>
+      </dl>
+      <p class="fine">Keys: <kbd>Space</kbd> play or pause · <kbd>←</kbd> <kbd>→</kbd> seek 5 s · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> looks · <kbd>F</kbd> full screen · <kbd>Esc</kbd> leave the demo.</p>
+      <p class="fine" id="reduced-note" hidden>Your system asks for reduced motion, so beat pulses, pops and scrolling are off. You can switch them on above.</p>
+      <p class="fine">Audio, lyrics and artwork are the repository's original CC0 demo fixtures. The audio was re-encoded to 96 kbps mono MP3 for faster loading. This stage is a small re-creation (three looks, Canvas 2D); the real app has far more looks, a WebGL2 mode, Spotify and a library.</p>
+    </section>
+  </div>
+  <audio id="audio" preload="none"></audio>
+</main>
+</body>
+</html>
