@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Whispr · Dhasvanth Muthukumar Gokila</title>
+<meta name="description" content="A design document, not software: a long technical spec for a peer-to-peer messaging protocol with relay fallback, forward secrecy and deniable authentication. There is no implementation yet.">
+<link rel="canonical" href="https://dhasvanth-mg.github.io/projects/whispr/">
+<meta property="og:title" content="Whispr · Dhasvanth Muthukumar Gokila"><meta property="og:description" content="A design document, not software: a long technical spec for a peer-to-peer messaging protocol with relay fallback, forward secrecy and deniable authentication. There is no implementation yet."><meta property="og:type" content="website"><meta property="og:url" content="https://dhasvanth-mg.github.io/projects/whispr/"><meta property="og:image" content="https://dhasvanth-mg.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Whispr","description":"A design document, not software: a long technical spec for a peer-to-peer messaging protocol with relay fallback, forward secrecy and deniable authentication. There is no implementation yet.","programmingLanguage":[],"author":{"@type":"Person","name":"Dhasvanth Muthukumar Gokila"}}</script>
+</head>
+<body class="" style="--t-bg:#f4f1ea;--t-fg:#1b1b18;--t-accent:#7a3d00">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="/">DV <span>Dhasvanth M. G.</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">Work</a><a href="/projects/" aria-current="page">Archive</a><a href="/demos/">Demos</a>
+    <a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+  </nav>
+</header>
+</div>
+<main id="main">
+<div class="project-hero">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/projects/">Archive</a> <span aria-hidden="true">/</span> <span aria-current="page">Whispr</span></p>
+  <h1>Whispr</h1>
+  <p class="tagline">A specification for an end-to-end encrypted two-party messaging protocol.</p>
+  <ul class="tags"><li class="tag">Private repo</li><li class="tag">Solo repo</li><li class="tag">Security</li><li class="tag">Realtime</li></ul>
+  <div class="actions"></div>
+  
+</div>
+</div>
+<div class="wrap">
+  <aside class="demo-callout" aria-label="About the demo">
+    <span class="tag">Private repo</span>
+    <p>No demo: this is a written specification only.</p>
+    
+  </aside>
+  <div class="content">
+    <aside class="aside" aria-label="At a glance">
+      <div><h2>My role</h2><p><strong>Sole author in the git history.</strong> Both commits are mine (Apr 17, 2026).</p></div>
+      <div><h2>Period</h2><p>Apr 17, 2026</p></div>
+      <div><h2>Verified facts</h2><dl><dt>Commits</dt><dd>2, both mine</dd><dt>Contents</dt><dd>one spec document, v0.2</dd><dt>Code</dt><dd>none yet</dd></dl></div>
+      <div><h2>Built with</h2><ul class="tags"><li class="tag">Ed25519</li><li class="tag">X25519</li><li class="tag">HKDF-SHA256</li><li class="tag">AES-256-GCM</li><li class="tag">Noise Protocol</li></ul></div>
+      <div><h2>Links</h2><ul><li>Source: private repository</li></ul></div>
+    </aside>
+    <article class="prose">
+      <h2>What it does</h2>
+      <p>The spec describes two peers exchanging encrypted messages asynchronously, with a relay that only ever sees ciphertext and queues messages for offline recipients, and optional direct peer-to-peer connections.</p><p>It lists its primitives (Ed25519 identities converted to X25519 for key agreement, HKDF-SHA256, AES-256-GCM, HMAC-SHA256, Noise for transport), a key hierarchy, fingerprint-based identity verified out of band, and a Sesame-style multi-device model with a separate ratchet session per device.</p>
+      <h2>What I contributed</h2>
+      <ul><li>Wrote the specification on my own: the goals and non-goals, cryptographic primitive choices, key hierarchy, addressing and multi-device design.</li></ul>
+      
+      
+      
+      <h2>Status and limits</h2>
+      <p class="limit">Private repository containing one specification file (v0.2, about 60 KB). No code, no demo. I have not had the cryptographic design reviewed.</p>
+      <p class="mono" style="color:var(--ink-2)">Checked against the repository on December 6, 2026.</p>
+    </article>
+  </div>
+  <nav class="pager" aria-label="Archive"><a href="/projects/"><span class="mono">← Back</span><b>Project archive</b></a><a href="/"><span class="mono">Home →</span><b>Featured work</b></a></nav>
+</div>
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot viewer"><div class="lightbox__inner"><img alt=""><p></p><div class="row-btns"><button type="button" class="btn" data-prev>← Previous</button><button type="button" class="btn" data-next>Next →</button><button type="button" class="btn" data-close>Close</button></div></div></dialog>
+</main>
+<div class="wrap">
+<footer class="site-footer">
+  <div>
+    <p><strong>Dhasvanth Muthukumar Gokila</strong> (DV). Every project here was checked against its public GitHub repository on December 6, 2026.</p>
+    <p>Demos labelled “Simulation” are small browser re-creations with sample data, not the real apps. Facts such as commit counts and dates come from git, not memory.</p>
+  </div>
+  <p><a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">github.com/Dhasvanth-mg ↗</a><br><a href="/demos/">What is hosted here</a></p>
+</footer>
+</div>
+</body>
+</html>

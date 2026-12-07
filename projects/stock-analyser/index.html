@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NSE Stock Analyser · Dhasvanth Muthukumar Gokila</title>
+<meta name="description" content="A home dashboard plus six pages: screener, AI analysis, compare, news, a market-cap heatmap and a deep search. Uses the TradingView screener as its bulk data source and Groq for the written analysis.">
+<link rel="canonical" href="https://dhasvanth-mg.github.io/projects/stock-analyser/">
+<meta property="og:title" content="NSE Stock Analyser · Dhasvanth Muthukumar Gokila"><meta property="og:description" content="A home dashboard plus six pages: screener, AI analysis, compare, news, a market-cap heatmap and a deep search. Uses the TradingView screener as its bulk data source and Groq for the written analysis."><meta property="og:type" content="website"><meta property="og:url" content="https://dhasvanth-mg.github.io/projects/stock-analyser/"><meta property="og:image" content="https://dhasvanth-mg.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"NSE Stock Analyser","description":"A home dashboard plus six pages: screener, AI analysis, compare, news, a market-cap heatmap and a deep search. Uses the TradingView screener as its bulk data source and Groq for the written analysis.","codeRepository":"https://github.com/Dhasvanth-mg/stock-analyser","programmingLanguage":["Python"],"author":{"@type":"Person","name":"Dhasvanth Muthukumar Gokila"}}</script>
+</head>
+<body class="" style="--t-bg:#f4f1ea;--t-fg:#1b1b18;--t-accent:#7a3d00">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="/">DV <span>Dhasvanth M. G.</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">Work</a><a href="/projects/" aria-current="page">Archive</a><a href="/demos/">Demos</a>
+    <a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+  </nav>
+</header>
+</div>
+<main id="main">
+<div class="project-hero">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/projects/">Archive</a> <span aria-hidden="true">/</span> <span aria-current="page">NSE Stock Analyser</span></p>
+  <h1>NSE Stock Analyser</h1>
+  <p class="tagline">A Streamlit dashboard for screening and analysing Indian stocks.</p>
+  <ul class="tags"><li class="tag">Source only</li><li class="tag">Solo repo</li><li class="tag">Data</li><li class="tag">AI</li><li class="tag">Web app</li></ul>
+  <div class="actions"><a class="btn" href="https://github.com/Dhasvanth-mg/stock-analyser" target="_blank" rel="noopener noreferrer">Source <span aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></div>
+  
+</div>
+</div>
+<div class="wrap">
+  <aside class="demo-callout" aria-label="About the demo">
+    <span class="tag">Source only</span>
+    <p>No demo. Running it requires a Groq API key and live market-data requests, which this site deliberately does not include.</p>
+    
+  </aside>
+  <div class="content">
+    <aside class="aside" aria-label="At a glance">
+      <div><h2>My role</h2><p><strong>Sole author in the git history.</strong> All 32 commits are mine (May 31 – Jun 11, 2026).</p></div>
+      <div><h2>Period</h2><p>May 31 – Jun 11, 2026</p></div>
+      <div><h2>Verified facts</h2><dl><dt>Commits</dt><dd>32</dd><dt>Dates</dt><dd>May 31 – Jun 11, 2026</dd><dt>Code</dt><dd>about 3,300 lines of Python</dd></dl></div>
+      <div><h2>Built with</h2><ul class="tags"><li class="tag">Streamlit</li><li class="tag">yfinance</li><li class="tag">pandas</li><li class="tag">Plotly</li><li class="tag">ECharts</li><li class="tag">Groq (llama)</li><li class="tag">feedparser</li></ul></div>
+      <div><h2>Links</h2><ul><li><a href="https://github.com/Dhasvanth-mg/stock-analyser" target="_blank" rel="noopener noreferrer">Source on GitHub ↗</a></li></ul></div>
+    </aside>
+    <article class="prose">
+      <h2>What it does</h2>
+      <p>A multi-page Streamlit app over NSE-listed stocks. The home page shows a dashboard and watchlist; other pages screen the market, ask an LLM for an analysis of one stock with recent news in context, compare stocks, read news and sentiment, and draw a market-cap treemap heatmap that can be filtered by Blue Chip, Large, Mid and Small cap.</p><p>The data layer prefers one bulk request to TradingView's screener API over per-stock calls, so it works from a cloud host without credentials; API keys are read from the environment or Streamlit secrets.</p>
+      <h2>What I contributed</h2>
+      <ul><li>Sole author in the git history: 32 commits over eleven days, about 3,300 lines of Python.</li></ul>
+      
+      
+      
+      <h2>Status and limits</h2>
+      <p class="limit">Source only here. It needs a Python server, network access to market-data providers and a Groq key, so it is not hosted on this site and no screenshots were verified.</p>
+      <p class="mono" style="color:var(--ink-2)">Checked against the repository on December 6, 2026.</p>
+    </article>
+  </div>
+  <nav class="pager" aria-label="Archive"><a href="/projects/"><span class="mono">← Back</span><b>Project archive</b></a><a href="/"><span class="mono">Home →</span><b>Featured work</b></a></nav>
+</div>
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot viewer"><div class="lightbox__inner"><img alt=""><p></p><div class="row-btns"><button type="button" class="btn" data-prev>← Previous</button><button type="button" class="btn" data-next>Next →</button><button type="button" class="btn" data-close>Close</button></div></div></dialog>
+</main>
+<div class="wrap">
+<footer class="site-footer">
+  <div>
+    <p><strong>Dhasvanth Muthukumar Gokila</strong> (DV). Every project here was checked against its public GitHub repository on December 6, 2026.</p>
+    <p>Demos labelled “Simulation” are small browser re-creations with sample data, not the real apps. Facts such as commit counts and dates come from git, not memory.</p>
+  </div>
+  <p><a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">github.com/Dhasvanth-mg ↗</a><br><a href="/demos/">What is hosted here</a></p>
+</footer>
+</div>
+</body>
+</html>

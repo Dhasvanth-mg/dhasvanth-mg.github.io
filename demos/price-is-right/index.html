@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rho Price Is Right: solo round (simulation)</title>
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/demo-shell.css"><script src="/assets/demo-shell.js" defer></script>
+<link rel="stylesheet" href="./game.css">
+<script type="module" src="./game.js"></script>
+</head>
+<body class="demo-body">
+<header class="demo-bar">
+<a class="back" href="/projects/price-is-right/"><span aria-hidden="true">←</span> Back to portfolio</a>
+<span class="title">Rho Price Is Right</span>
+<span class="kind">Simulation</span>
+<button type="button" class="plain" data-toggle-note aria-expanded="true" aria-controls="demo-note">About this demo</button>
+<a class="plain" href="https://github.com/Dhasvanth-mg/REI-Price-is-right" target="_blank" rel="noopener noreferrer">Source ↗</a>
+<a class="plain" href="/">Home</a>
+<span class="esc-hint mono" style="font:0.72rem ui-monospace,Consolas,monospace">Esc to leave</span>
+<p class="demo-note open" id="demo-note"><strong>Simulation.</strong> A single-player round using the game's real scoring rules (tiers, exact bonus, final-round multiplier) on ten of its properties' public facts. There is no room, host or multiplayer here, and listing photos are not reproduced; the live site runs the real multiplayer game.</p>
+</header>
+<main class="demo-main">
+<div class="pr">
+  <header class="pr-head">
+    <p class="eyebrow">Solo round · simulation of the game's scoring</p>
+    <h1>The Price Is Right.</h1>
+  </header>
+
+  <section id="play" aria-labelledby="round-h">
+    <div class="meter" aria-hidden="true"><span id="bar"></span></div>
+    <div class="card">
+      <div id="art" class="art" role="img" aria-label=""></div>
+      <div class="info">
+        <p class="eyebrow" id="round-h">Round 1 of 10</p>
+        <h2 id="city">–</h2>
+        <p id="kind" class="p-kind"></p>
+        <dl id="facts" class="facts"></dl>
+        <p class="note">Asking price from a user-supplied snapshot. No photos or addresses are shown in this demo.</p>
+      </div>
+    </div>
+
+    <form id="guess" class="guess" autocomplete="off">
+      <label for="amount">Your guess (US dollars)</label>
+      <div class="gr">
+        <span class="dollar" aria-hidden="true">$</span>
+        <input id="amount" inputmode="numeric" pattern="[0-9,]*" required aria-describedby="hint">
+        <button class="b" id="lock" type="submit">Lock in guess</button>
+      </div>
+      <label class="sl"><span class="sr-only">Guess slider (logarithmic from $100,000 to $20,000,000)</span>
+        <input id="slider" type="range" min="0" max="1000" value="400" step="1">
+      </label>
+      <p id="hint" class="hint">Type a price or drag the slider. The slider is logarithmic, so small homes and a private island both fit.</p>
+      <label class="opt"><input id="timer" type="checkbox"> Use a 45-second round timer (like the live game)</label>
+    </form>
+
+    <div id="reveal" class="reveal" hidden aria-live="polite"></div>
+  </section>
+
+  <section id="done" hidden aria-labelledby="done-h">
+    <h2 id="done-h">Final score</h2>
+    <p class="big" id="total"></p>
+    <div class="table-wrap"><table><thead><tr><th scope="col">Round</th><th scope="col">Where</th><th scope="col">Your guess</th><th scope="col">Asking</th><th scope="col">Off by</th><th scope="col">Points</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p><button id="again" class="b" type="button">Play again</button></p>
+  </section>
+
+  <section class="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">The scoring rules</h2>
+    <p>Taken from the game's <code>defaults</code> and <code>pointsFor()</code>: your guess is converted to a percentage error against the asking price, and the first tier it falls inside decides the points.</p>
+    <table class="tiers"><thead><tr><th scope="col">Within</th><th scope="col">2%</th><th scope="col">5%</th><th scope="col">10%</th><th scope="col">20%</th></tr></thead><tbody><tr><th scope="row">Points</th><td>10</td><td>7</td><td>5</td><td>2</td></tr></tbody></table>
+    <p>Exact guess: +5. Final round: ×2. In the live game the host can also turn on <em>closest without going over</em>:</p>
+    <label class="opt"><input id="under" type="checkbox"> Closest without going over (guesses above the price score 0)</label>
+  </section>
+</div>
+</main>
+</body>
+</html>

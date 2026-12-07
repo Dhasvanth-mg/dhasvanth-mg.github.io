@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AgriSense · Dhasvanth Muthukumar Gokila</title>
+<meta name="description" content="A geospatial SaaS idea: farmers trace a field boundary on a satellite map and receive explainable crop recommendations. The field-drawing and storage half is built; the satellite, NDVI and ML half is scaffolded as stubs.">
+<link rel="canonical" href="https://dhasvanth-mg.github.io/projects/agrisense/">
+<meta property="og:title" content="AgriSense · Dhasvanth Muthukumar Gokila"><meta property="og:description" content="A geospatial SaaS idea: farmers trace a field boundary on a satellite map and receive explainable crop recommendations. The field-drawing and storage half is built; the satellite, NDVI and ML half is scaffolded as stubs."><meta property="og:type" content="website"><meta property="og:url" content="https://dhasvanth-mg.github.io/projects/agrisense/"><meta property="og:image" content="https://dhasvanth-mg.github.io/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2eee4">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css">
+<script src="/assets/app.js" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"AgriSense","description":"A geospatial SaaS idea: farmers trace a field boundary on a satellite map and receive explainable crop recommendations. The field-drawing and storage half is built; the satellite, NDVI and ML half is scaffolded as stubs.","programmingLanguage":["Python","TypeScript","CSS"],"author":{"@type":"Person","name":"Dhasvanth Muthukumar Gokila"}}</script>
+</head>
+<body class="" style="--t-bg:#f4f1ea;--t-fg:#1b1b18;--t-accent:#7a3d00">
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="site-header">
+  <a class="brand" href="/">DV <span>Dhasvanth M. G.</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="/#work">Work</a><a href="/projects/" aria-current="page">Archive</a><a href="/demos/">Demos</a>
+    <a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">GitHub ↗<span class="sr-only"> (opens in a new tab)</span></a>
+  </nav>
+</header>
+</div>
+<main id="main">
+<div class="project-hero">
+<div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/projects/">Archive</a> <span aria-hidden="true">/</span> <span aria-current="page">AgriSense</span></p>
+  <h1>AgriSense</h1>
+  <p class="tagline">Draw a field on a satellite map; get crop advice. Early scaffold.</p>
+  <ul class="tags"><li class="tag">Private repo</li><li class="tag">Solo repo</li><li class="tag">Full-stack</li><li class="tag">Geodata</li><li class="tag">AI</li></ul>
+  <div class="actions"></div>
+  
+</div>
+</div>
+<div class="wrap">
+  <aside class="demo-callout" aria-label="About the demo">
+    <span class="tag">Private repo</span>
+    <p>No demo: the repository is private and the analysis pipeline is not built yet.</p>
+    
+  </aside>
+  <div class="content">
+    <aside class="aside" aria-label="At a glance">
+      <div><h2>My role</h2><p><strong>Sole author in the git history.</strong> All 5 commits are mine (Jun 26 – 27, 2026).</p></div>
+      <div><h2>Period</h2><p>Jun 26 – Jun 27, 2026</p></div>
+      <div><h2>Verified facts</h2><dl><dt>Commits</dt><dd>5, all mine</dd><dt>Dates</dt><dd>Jun 26 – 27, 2026</dd><dt>Built</dt><dd>field CRUD + polygon draw</dd><dt>Stubbed</dt><dd>satellite, NDVI, ML, recommendations</dd></dl></div>
+      <div><h2>Built with</h2><ul class="tags"><li class="tag">Next.js 14</li><li class="tag">Mapbox GL Draw</li><li class="tag">FastAPI</li><li class="tag">PostGIS</li><li class="tag">SQLAlchemy + Alembic</li><li class="tag">Celery + Redis</li><li class="tag">Docker Compose</li></ul></div>
+      <div><h2>Links</h2><ul><li>Source: private repository</li></ul></div>
+    </aside>
+    <article class="prose">
+      <h2>What it does</h2>
+      <p>Farmers draw a field polygon on a satellite basemap (Mapbox GL Draw). The backend stores it as a PostGIS polygon and computes the area in hectares on the WGS84 ellipsoid.</p><p>The planned pipeline (documented in the repo README as a build plan) fetches Sentinel-2 imagery, computes an NDVI series, adds weather and soil data, scores crops, and turns the structured result into a plain-language advisory with an LLM. Farmer corrections are meant to feed back into the model.</p>
+      <h2>What I contributed</h2>
+      <ul><li>Scaffolded the whole monorepo: Next.js frontend, FastAPI backend, Alembic migration, Docker Compose and Railway config.</li><li>Built the field CRUD API on PostGIS, with GeoJSON converted to and from WKB and geodesic area computed with pyproj.</li><li>Built the polygon-draw page and field list in the frontend.</li><li>Everything past field storage is stubbed on purpose, in numbered build steps, and is not claimed as working.</li></ul>
+      
+      
+      
+      <h2>Status and limits</h2>
+      <p class="limit">Private repository, so there is no source link or demo. Honest scope: field create/list/update/delete on PostGIS and the polygon-drawing page are implemented; satellite imagery, NDVI, weather and soil fetches, the ML pipeline, recommendations and feedback endpoints are stubs that return 501 or raise NotImplementedError.</p>
+      <p class="mono" style="color:var(--ink-2)">Checked against the repository on December 6, 2026.</p>
+    </article>
+  </div>
+  <nav class="pager" aria-label="Archive"><a href="/projects/"><span class="mono">← Back</span><b>Project archive</b></a><a href="/"><span class="mono">Home →</span><b>Featured work</b></a></nav>
+</div>
+<dialog id="lightbox" class="lightbox" aria-label="Screenshot viewer"><div class="lightbox__inner"><img alt=""><p></p><div class="row-btns"><button type="button" class="btn" data-prev>← Previous</button><button type="button" class="btn" data-next>Next →</button><button type="button" class="btn" data-close>Close</button></div></div></dialog>
+</main>
+<div class="wrap">
+<footer class="site-footer">
+  <div>
+    <p><strong>Dhasvanth Muthukumar Gokila</strong> (DV). Every project here was checked against its public GitHub repository on December 6, 2026.</p>
+    <p>Demos labelled “Simulation” are small browser re-creations with sample data, not the real apps. Facts such as commit counts and dates come from git, not memory.</p>
+  </div>
+  <p><a href="https://github.com/Dhasvanth-mg" target="_blank" rel="noopener noreferrer">github.com/Dhasvanth-mg ↗</a><br><a href="/demos/">What is hosted here</a></p>
+</footer>
+</div>
+</body>
+</html>

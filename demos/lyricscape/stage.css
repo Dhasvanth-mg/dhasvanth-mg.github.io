@@ -1,0 +1,41 @@
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.demo-main { overflow-y: auto; background: #0d0c0a; }
+.app { width: min(100%, 1180px); margin: 0 auto; padding: 0.8rem 0.8rem 3rem; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+.screen { position: relative; aspect-ratio: 16 / 9; max-height: 68dvh; width: 100%; background: #000; border-radius: 16px; overflow: hidden; margin-inline: auto; }
+.screen:fullscreen { max-height: none; border-radius: 0; aspect-ratio: auto; }
+#stage { display: block; width: 100%; height: 100%; }
+.big-play { position: absolute; inset: 0; margin: auto; width: max-content; height: max-content; max-width: 90%; padding: 0.9rem 1.5rem; font: 700 1.15rem system-ui, sans-serif; color: #14120e; background: #f2eee4; border: 3px solid #14120e; border-radius: 999px; cursor: pointer; min-height: 44px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); transition: transform 0.15s; }
+.big-play:hover { transform: scale(1.04); }
+.big-play[hidden] { display: none; }
+.icon-btn { position: absolute; right: 0.6rem; top: 0.6rem; width: 44px; height: 44px; border-radius: 10px; border: 2px solid #f2eee4; background: rgba(13, 12, 10, 0.55); color: #f2eee4; font-size: 1.2rem; cursor: pointer; }
+.caption { margin: 0; text-align: center; color: #d9d3c4; min-height: 1.6em; font-size: 0.95rem; }
+.controls { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.9rem; color: #f2eee4; }
+.transport { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0.8rem; align-items: center; }
+.btn-play { min-width: 88px; min-height: 44px; padding: 0.5rem 1.1rem; font: 700 1rem system-ui, sans-serif; border-radius: 999px; border: 2px solid #f2eee4; background: #f2eee4; color: #14120e; cursor: pointer; }
+.btn-play[aria-pressed="true"] { background: transparent; color: #f2eee4; }
+.scrub { display: block; }
+input[type="range"] { width: 100%; height: 44px; accent-color: #f2a65a; background: transparent; cursor: pointer; }
+.time { font: 0.9rem ui-monospace, Consolas, monospace; white-space: nowrap; color: #d9d3c4; }
+fieldset { border: 1px solid #4a463d; border-radius: 12px; padding: 0.6rem 0.8rem 0.8rem; margin: 0; min-width: 0; }
+legend { padding: 0 0.4rem; font: 0.72rem ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #cfc9b9; }
+.choices { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.choice { position: relative; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.4rem 0.9rem; border: 2px solid #6b665a; border-radius: 999px; font-weight: 600; }
+.choice input:checked + span { background: #f2eee4; color: #14120e; border-color: #f2eee4; }
+.choice input:focus-visible + span { outline: 3px solid #f2a65a; outline-offset: 2px; }
+.swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); }
+.opts { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: center; }
+.opt { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.opt input[type="checkbox"] { width: 22px; height: 22px; accent-color: #f2a65a; }
+.opt input[type="range"] { width: 200px; }
+.readout { color: #d9d3c4; border-top: 1px solid #3a362e; padding-top: 1rem; }
+.readout h2 { margin: 0 0 0.4rem; font: 700 1.2rem system-ui, sans-serif; color: #f2eee4; }
+.readout p { max-width: 75ch; margin: 0 0 0.8rem; }
+.inspect { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.6rem; margin: 0 0 1rem; }
+.inspect div { background: #1a1814; border: 1px solid #3a362e; border-radius: 10px; padding: 0.5rem 0.7rem; }
+.inspect dt { font: 0.68rem ui-monospace, Consolas, monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #b9b3a3; }
+.inspect dd { margin: 0.1rem 0 0; font: 1rem ui-monospace, Consolas, monospace; color: #f2eee4; }
+.fine { font-size: 0.88rem; color: #b9b3a3; }
+kbd { font: 0.8rem ui-monospace, Consolas, monospace; border: 1px solid #6b665a; border-radius: 4px; padding: 0 0.3rem; }
+@media (max-width: 640px) { .transport { grid-template-columns: auto minmax(0, 1fr); } .time { grid-column: 1 / -1; } .opt input[type="range"] { width: 140px; } }

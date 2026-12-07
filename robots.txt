@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /demos/*/app/
+Sitemap: https://dhasvanth-mg.github.io/sitemap.xml

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CareerHub AI sample board (simulation)</title>
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/demo-shell.css"><script src="/assets/demo-shell.js" defer></script>
+<link rel="stylesheet" href="./board.css">
+<script type="module" src="./board.js"></script>
+</head>
+<body class="demo-body">
+<header class="demo-bar">
+<a class="back" href="/projects/careerhub/"><span aria-hidden="true">←</span> Back to portfolio</a>
+<span class="title">CareerHub AI</span>
+<span class="kind">Simulation</span>
+<button type="button" class="plain" data-toggle-note aria-expanded="true" aria-controls="demo-note">About this demo</button>
+<a class="plain" href="https://github.com/Dhasvanth-mg/CareerHub" target="_blank" rel="noopener noreferrer">Source ↗</a>
+<a class="plain" href="/">Home</a>
+<span class="esc-hint mono" style="font:0.72rem ui-monospace,Consolas,monospace">Esc to leave</span>
+<p class="demo-note open" id="demo-note"><strong>Simulation.</strong> A small board with invented sample data, running only in your browser. It reproduces the idea of the stage board, Action Center and timeline; it is not the real app and does no AI analysis. The real app is at the live link.</p>
+</header>
+<main class="demo-main">
+<div class="ch">
+  <header class="ch-head">
+    <div>
+      <h1>Your job search, one clear climb.</h1>
+      <p>Sample data, in your browser only. Drag a card, or use its “Move to” menu, and watch the timeline and Action Center react.</p>
+    </div>
+    <div class="ch-tools">
+      <label class="srch"><span class="sr-only">Search applications</span><input id="q" type="search" placeholder="Search  ( / )" autocomplete="off"></label>
+      <button id="add" class="b" type="button">+ Add application <kbd>n</kbd></button>
+      <button id="reset" class="b b-ghost" type="button">Reset sample data</button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" id="t-board" aria-controls="p-board" aria-selected="true">Board</button>
+    <button role="tab" id="t-action" aria-controls="p-action" aria-selected="false" tabindex="-1">Action Center <span id="action-count" class="pill">0</span></button>
+    <button role="tab" id="t-evidence" aria-controls="p-evidence" aria-selected="false" tabindex="-1">Evidence check</button>
+  </div>
+
+  <section id="p-board" role="tabpanel" aria-labelledby="t-board">
+    <p id="board-status" class="status" role="status" aria-live="polite"></p>
+    <div id="board" class="board"></div>
+    <p class="funnel" id="funnel"></p>
+  </section>
+
+  <section id="p-action" role="tabpanel" aria-labelledby="t-action" hidden>
+    <p class="lead">One list of what needs attention across every application, each with the dates behind it. Computed from the sample data relative to today.</p>
+    <ul id="actions" class="actions"></ul>
+    <p id="actions-empty" class="lead" hidden>Nothing needs attention. Move a card or snooze less.</p>
+  </section>
+
+  <section id="p-evidence" role="tabpanel" aria-labelledby="t-evidence" hidden>
+    <p class="lead">The real app's AI can only quote what your documents actually say. A quote that can't be found in the source is dropped, never shown as evidence. This panel runs the same rule on a sample résumé: no AI is called here.</p>
+    <div class="ev">
+      <div>
+        <h2>Sample résumé (invented)</h2>
+        <pre id="resume" tabindex="0" aria-label="Sample résumé text"></pre>
+      </div>
+      <div>
+        <h2>“AI” quotes to check</h2>
+        <ul id="quotes" class="quotes"></ul>
+        <label class="tryq">Or type your own quote <input id="own" type="text" placeholder="Paste a phrase from the résumé, or invent one" autocomplete="off"></label>
+        <p id="own-result" class="own" role="status" aria-live="polite"></p>
+        <p class="fine">Rule (from <code>grounding.ts</code> in the repo): lower-case and collapse whitespace; reject quotes shorter than 8 characters; accept only if the text appears verbatim in a source.</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<dialog id="detail" class="dlg" aria-labelledby="d-title">
+  <form method="dialog" class="dlg-in">
+    <header><h2 id="d-title"></h2><button class="x" value="close" aria-label="Close">×</button></header>
+    <p id="d-meta"></p>
+    <h3>Timeline <span class="fine">(append-only)</span></h3>
+    <ol id="d-timeline" class="timeline"></ol>
+  </form>
+</dialog>
+<dialog id="newapp" class="dlg" aria-labelledby="n-title">
+  <form id="newform" method="dialog" class="dlg-in">
+    <header><h2 id="n-title">Add an application</h2><button class="x" value="cancel" aria-label="Close">×</button></header>
+    <label>Company <input name="company" required maxlength="40" autocomplete="off"></label>
+    <label>Role <input name="role" required maxlength="50" autocomplete="off"></label>
+    <div class="row"><button class="b" value="ok">Add to Saved</button><button class="b b-ghost" value="cancel" formnovalidate>Cancel</button></div>
+  </form>
+</dialog>
+</main>
+</body>
+</html>

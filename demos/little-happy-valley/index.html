@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Happy Valley — walking proof</title>
+<meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/demo-shell.css"><script src="/assets/demo-shell.js" defer></script>
+</head>
+<body class="demo-body">
+<header class="demo-bar">
+<a class="back" href="/projects/little-happy-valley/"><span aria-hidden="true">←</span> Back to portfolio</a>
+<span class="title">Little Happy Valley</span>
+<span class="kind">Hosted here</span>
+<button type="button" class="plain" data-toggle-note aria-expanded="true" aria-controls="demo-note">About this demo</button>
+<a class="plain" href="https://github.com/Dhasvanth-mg/little-happy-valley/tree/p1-walking-proof" target="_blank" rel="noopener noreferrer">Source ↗</a>
+<a class="plain" href="/">Home</a>
+<span class="esc-hint mono" style="font:0.72rem ui-monospace,Consolas,monospace">Esc to leave</span>
+<p class="demo-note open" id="demo-note"><strong>Hosted here.</strong> This is the unmodified Vite build of the p1-walking-proof branch (commit 067efb4); the only additions are the portfolio's back-to-portfolio bar. Needs WebGL. Controls: WASD or arrow keys, Shift to sprint, scroll to zoom.</p>
+</header>
+<main class="demo-main demo-frame-wrap">
+  <iframe id="game" src="./app/" title="Little Happy Valley walking proof (unmodified build)" allow="fullscreen" loading="eager"></iframe>
+  <p class="demo-hint">Click the scene, then use WASD or arrow keys to walk, Shift to sprint, scroll to zoom.</p>
+</main>
+<script>
+  const f = document.getElementById('game');
+  f.addEventListener('load', () => { try { f.contentWindow.focus(); } catch {} });
+</script>
+</body>
+</html>
